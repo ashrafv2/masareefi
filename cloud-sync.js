@@ -11,6 +11,10 @@ const hasRestoreHold=()=>localStorage.getItem(RESTORE_HOLD_KEY)==='1';
 const setRestoreHold=()=>localStorage.setItem(RESTORE_HOLD_KEY,'1');
 const clearRestoreHold=()=>localStorage.removeItem(RESTORE_HOLD_KEY);
 const vault=()=>window.masareefiDeviceVaultV22||null;
+// v33: auto-generated monthly income waiting for its first sync (written by index.html recurringCheck).
+const RECURRING_PENDING_KEY='masareefi_recurring_auto_pending_official';
+// v33: unreferenced chunks younger than this may belong to another device's upload in progress.
+const ORPHAN_CHUNK_AGE_MS=60*60*1000;
 let vaultMeta=null;
 const CHUNK_SIZE=380000;
 const MAX_DATA_BYTES=8*1024*1024;
@@ -136,6 +140,27 @@ function saveBase(value){
  if(!session.uid)return;
  localStorage.setItem(CONFIG_KEY+'_baseline_'+session.projectId+'_'+session.uid,JSON.stringify(value));
  session.base=value;
+ clearRecurringPending();
+}
+function readRecurringPending(){
+ try{const x=JSON.parse(localStorage.getItem(RECURRING_PENDING_KEY)||'[]');return Array.isArray(x)?x:[]}catch(_){return []}
+}
+function clearRecurringPending(){try{localStorage.removeItem(RECURRING_PENDING_KEY)}catch(_){}}
+async function hashWithoutAutoRecurring(){
+ // Hash of local data minus auto-generated income that the user has not touched since it was added.
+ const pending=readRecurringPending();
+ if(!pending.length||!Array.isArray(data.transactions))return null;
+ const marks=new Set(pending.map(x=>stableStringify(x)));
+ let removed=0;
+ const transactions=data.transactions.filter(t=>{
+  if(marks.has(stableStringify(t))){removed++;return false}
+  return true;
+ });
+ return removed?digest(stableStringify({...data,transactions})):null;
+}
+function regenerateRecurring(){
+ // After a cloud download, re-add this month's income if the cloud copy does not have it yet.
+ try{return !!window.masareefiRecurringCheck?.()}catch(_){return false}
 }
 function readBase(){
  if(!session.uid)return null;
@@ -321,6 +346,19 @@ function fieldsOf(manifest){
  return entry;
 }
 async function readManifest(){return fieldsOf(await firestore('sync','meta'))}
+async function deleteRevisionChunks(revision,parts){
+ if(!/^[a-zA-Z0-9_-]{12,70}$/.test(String(revision||'')))return;
+ for(let i=0;i<Math.min(Number(parts)||0,MAX_PARTS);i++)
+  await firestore('sync_chunks',revision+'_'+String(i),'DELETE');
+}
+async function listChunkPage(pageToken){
+ const token=await authToken();
+ const url=new URL(docUrl('sync','meta').replace(/\/sync\/meta$/,'/sync_chunks'));
+ url.searchParams.set('pageSize','300');
+ url.searchParams.append('mask.fieldPaths','revision');
+ if(pageToken)url.searchParams.set('pageToken',pageToken);
+ return request(url.toString(),{method:'GET',headers:{Authorization:'Bearer '+token}});
+}
 async function currentHash(){return digest(stableStringify(data))}
 function nonempty(){
  return ['transactions','savings','receivables','debts','goals','recurringIncome','incomeAssets'].some(k=>Array.isArray(data[k])&&data[k].length>0)||
@@ -512,8 +550,51 @@ async function uploadSnapshot(existing,epoch=session.generation){
  saveBase({hash,revision,updateTime:current.updateTime});
  session.active=true;
  if((await currentHash())!==hash)session.pending=true;
- setNotice(session.pending?'✓ تم رفع النسخة السابقة؛ توجد تعديلات أحدث بانتظار المزامنة.':
-  '✓ تمت مزامنة البيانات المالية المشفرة بنجاح. '+new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}));
+ // v33: the previous revision is no longer referenced; remove its chunks so Firestore does not grow forever.
+ // Failure (e.g. older security rules) never affects the sync result.
+ let pruneNote='';
+ if(existing?.revision&&existing.revision!==revision){
+  try{await deleteRevisionChunks(existing.revision,existing.parts)}
+  catch(_){if(!session.pruneWarned){session.pruneWarned=true;pruneNote=' (لم تُحذف النسخة السحابية السابقة؛ حدّث قواعد Firestore لتفعيل التنظيف.)'}}
+ }
+ setNotice((session.pending?'✓ تم رفع النسخة السابقة؛ توجد تعديلات أحدث بانتظار المزامنة.':
+  '✓ تمت مزامنة البيانات المالية المشفرة بنجاح. '+new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}))+pruneNote);
+}
+async function cleanupCloud(){
+ // Deletes only chunks that the current manifest does not reference and that are older than one hour.
+ if(!session.uid)return setNotice('سجّل الدخول أولًا إلى حساب المزامنة.');
+ if(session.busy)return setNotice('المزامنة تعمل الآن؛ أعد محاولة التنظيف بعد لحظات.');
+ if(!navigator.onLine)return setNotice('لا يوجد اتصال بالإنترنت.');
+ holdTimer();session.busy=true;const epoch=session.generation;
+ setNotice('جارٍ تنظيف النسخ السحابية القديمة…');
+ try{
+  const manifest=await readManifest();
+  if(!manifest){setNotice('لا توجد نسخة سحابية حالية؛ لم يُحذف أي شيء.');return}
+  const cutoff=Date.now()-ORPHAN_CHUNK_AGE_MS;
+  let removed=0,pageToken='',pages=0;
+  do{
+   const answer=await listChunkPage(pageToken);
+   for(const doc of answer?.documents||[]){
+    const id=String(doc?.name||'').split('/').pop();
+    const revision=doc?.fields?.revision?.stringValue||id.split('_')[0];
+    const created=Date.parse(doc?.createTime||'');
+    if(!id||revision===manifest.revision||!Number.isFinite(created)||created>cutoff)continue;
+    if(epoch!==session.generation)throw Error('توقف التنظيف بسبب تغيّر الجلسة.');
+    await firestore('sync_chunks',id,'DELETE');removed++;
+   }
+   pageToken=answer?.nextPageToken||'';
+  }while(pageToken&&++pages<200);
+  setNotice('✓ اكتمل تنظيف السحابة: حُذف '+removed+' جزءًا قديمًا غير مستخدم. النسخة الحالية لم تتغير.');
+ }catch(e){
+  if(epoch!==session.generation)return;
+  setNotice(e.status===403?'تعذر التنظيف: قواعد Firestore الحالية لا تسمح بالحذف. انسخ ملف firestore.rules المحدّث إلى Firebase ثم أعد المحاولة. لم يتغير شيء.':
+   'تعذر تنظيف السحابة: '+String(e.message||e).slice(0,170));
+ }finally{
+  if(epoch===session.generation){
+   session.busy=false;refreshStatus();
+   if(session.pending&&session.active){session.pending=false;schedule()}
+  }
+ }
 }
 async function synchronize(force,choice=''){
  if(!session.uid)return setNotice('سجّل الدخول أولًا إلى حساب المزامنة.');
@@ -529,7 +610,11 @@ async function synchronize(force,choice=''){
   const remote=await readManifest();
   const remoteHash=remote?.hash||null;
   if(epoch!==session.generation)return;
-  const action=classification(remoteHash,localHash,session.base?.hash);
+  let action=classification(remoteHash,localHash,session.base?.hash);
+  // v33: if the only local change is untouched auto-generated monthly income, the cloud copy wins
+  // and the income is re-added afterwards; this avoids a false conflict on payday between devices.
+  if(action==='conflict'&&!choice&&remote&&session.base?.hash&&
+     (await hashWithoutAutoRecurring())===session.base.hash)action='download';
   if(choice==='upload'){
    if(!force)throw Error('الرفع الذي يستبدل النسخة السحابية يحتاج إلى تأكيد صريح.');
    await uploadSnapshot(remote,epoch);
@@ -538,7 +623,7 @@ async function synchronize(force,choice=''){
    if(!remote)throw Error('لا توجد نسخة سحابية قابلة للتنزيل.');
    if(!force)throw Error('استبدال النسخة المحلية يحتاج إلى تأكيد صريح.');
    await adoptRemote(remote,false,epoch);
-   if(epoch===session.generation)clearRestoreHold();
+   if(epoch===session.generation){clearRestoreHold();if(regenerateRecurring())session.pending=true}
   }else if(action==='equal'){
    saveBase({hash:localHash,revision:remote.revision,updateTime:remote.updateTime});
    session.active=true;setNotice('✓ البيانات متطابقة بين الجهاز والسحابة؛ المزامنة التلقائية مفعّلة أثناء فتح التطبيق.');
@@ -546,6 +631,7 @@ async function synchronize(force,choice=''){
    await uploadSnapshot(remote,epoch);
   }else if(action==='download'&&session.active){
    await adoptRemote(remote,true,epoch);
+   if(epoch===session.generation&&session.base?.hash===remote.hash&&regenerateRecurring())session.pending=true;
   }else if(action==='empty'){
    session.active=false;
    setNotice('الحساب السحابي جديد. اضغط «رفع بيانات هذا الجهاز» لتأسيس النسخة الأولى بعد مراجعة سجلاتك.');
@@ -573,6 +659,7 @@ function schedule(){
  session.timer=setTimeout(()=>{session.timer=null;synchronize(false)},2400);
 }
 function onBulkRestore(){
+ clearRecurringPending();
  // A confirmed local JSON import/legacy transfer must NEVER silently replace the cloud, even after restart.
  setRestoreHold();
  ++session.generation;
@@ -645,7 +732,8 @@ function openSettings(){
    '<button type="button" id="syncRememberDeviceV21" class="btn outline">تذكّر هذا الجهاز</button>'+
    '<button type="button" id="syncPushV19" class="btn secondary">رفع بيانات هذا الجهاز</button>'+
    '<button type="button" id="syncPullV19" class="btn outline">استلام البيانات من السحابة</button>'+
-   '<button type="button" id="syncDisconnectV19" class="btn outline">قطع الاتصال</button></div>'+
+   '<button type="button" id="syncDisconnectV19" class="btn outline">قطع الاتصال</button>'+
+   '<button type="button" id="syncCleanupV33" class="btn outline">تنظيف النسخ السحابية القديمة</button></div>'+
    '<p class="footnote">أثناء تشغيل التطبيق وبعد فتح الاتصال، تُرفع التغييرات تلقائيًا ويُفحص وجود تحديثات كل 45 ثانية تقريبًا أو عند العودة للتطبيق. لا تحدث مزامنة وهو مغلق تمامًا على الآيفون. عند وجود تعارض نوقف المزامنة ولا نستبدل أي نسخة تلقائيًا.</p>'+
    '<p class="footnote">قبل اختيار رفع أو استلام عند التعارض، احفظ <b>نسخة JSON شاملة مع المرفقات</b> من صفحة النسخ الاحتياطي.</p>'+
   '</div>'+
@@ -756,10 +844,15 @@ function openSettings(){
    synchronize(true,'download');
   };
   E('syncDisconnectV19').onclick=disconnect;
+  E('syncCleanupV33').onclick=()=>{
+   if(!confirm('سيتم حذف أجزاء النسخ السحابية القديمة غير المستخدمة فقط (الأقدم من ساعة). النسخة الحالية وبيانات هذا الجهاز لن تتغير. متابعة؟'))return;
+   cleanupCloud();
+  };
  });
 }
 E('financeSyncSettingsV19')?.addEventListener('click',openSettings);
 window.masareefiSyncV19={onPersist,onBulkRestore,openSettings,synchronize,stableStringify,classification,disconnect};
+window.masareefiSyncV19.cleanupCloud=cleanupCloud;
 window.addEventListener('online',()=>{
  if(session.uid&&session.active)schedule();
  else if(!session.uid&&vaultMeta?.mode==='automatic')restoreAutomaticV22();

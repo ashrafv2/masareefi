@@ -23,8 +23,13 @@ service cloud.firestore {
         && request.resource.data.size <= 8388608;
     }
     match /users/{userId}/sync_chunks/{chunkId} {
-      allow get: if owner(userId);
-      allow list, update, delete: if false;
+      allow get, list: if owner(userId);
+      allow update: if false;
+      // v33: an owner may remove chunks of old revisions; the chunks of the
+      // revision named by the current manifest can never be deleted.
+      allow delete: if owner(userId)
+        && (resource == null
+          || get(/databases/$(database)/documents/users/$(userId)/sync/meta).data.revision != resource.data.revision);
       allow create: if owner(userId)
         && request.resource.data.keys().hasOnly(['revision','part','payload'])
         && request.resource.data.revision is string

@@ -109,7 +109,7 @@ test('automatic reconnect is opt-in; the vault does not persist plaintext passwo
 test('PWA cache is refreshed and both sync scripts stay available',()=>{
  assert.match(worker,/masareefi-official-shell-v32-20261113-r4/);
  assert.match(worker,/'\.\/device-vault\.js','\.\/cloud-sync\.js'/);
- assert.match(app,/cloud-sync\.js\?v=23/);
+ assert.match(app,/cloud-sync\.js\?v=33/);
 });
 test('income assets extend the existing financial object and encrypted cloud nonempty check',()=>{
  assert.match(app,/incomeAssets:\[\]/);

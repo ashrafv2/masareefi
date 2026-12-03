@@ -559,7 +559,29 @@ const el=id=>document.getElementById(id),txt=(id,v)=>{if(el(id))el(id).textConte
 const paydayCycle=window.masareefiPaydayCycle;
 let month=paydayCycle.currentEndMonth(today(),data.paydayDay);el('month').value=month;
 const id=()=>String(Date.now())+'-'+Math.random().toString(36).slice(2,9),n=v=>Number(v)||0;
-function persist(){localStorage.setItem(KEY,JSON.stringify(data));render();window.masareefiSyncV19?.onPersist?.()}
+/* v33: a failed device save never leaves unsaved edits in memory. The app returns to the last
+ * stored copy (as a reload would), tells the user, and rethrows so the caller keeps its form open. */
+function rollbackToStoredV33(){
+ try{
+  const raw=localStorage.getItem(KEY);if(!raw)return false;
+  data=hydrate(JSON.parse(raw));
+  ensureTree();upgradeCategoryTreeV7();upgradeCategoryOrderV8();
+  return true;
+ }catch(_){return false}
+}
+function persist(){
+ const json=JSON.stringify(data);
+ try{localStorage.setItem(KEY,json)}
+ catch(e){
+  const restored=rollbackToStoredV33();
+  try{render()}catch(_){}
+  const reason=e&&e.name==='QuotaExceededError'?'مساحة التخزين في المتصفح ممتلئة.':'تعذر الكتابة في تخزين الجهاز.';
+  try{alert('⚠ لم يُحفظ التعديل: '+reason+(restored?' أُلغي التعديل الأخير وبقيت آخر نسخة محفوظة كما هي.':'')+' احفظ نسخة احتياطية أو احذف مرفقات كبيرة ثم أعد المحاولة.')}catch(_){}
+  throw e;
+ }
+ try{render()}catch(e){console.error('render after save failed',e)}
+ window.masareefiSyncV19?.onPersist?.();
+}
 // Keep transaction dates unchanged; use a pay-date window for budget and income totals.
 function monthTransactions(){
  const period=paydayCycle.forEndMonth(month,data.paydayDay);
@@ -1457,7 +1479,7 @@ function recurringCheck(){
  if(!Array.isArray(data.recurringIncome))data.recurringIncome=[];
  const current=today();
  const ym=current.slice(0,7),todayN=Number(current.slice(8));
- let changed=false;
+ let changed=false;const added=[];
  for(const item of data.recurringIncome){
   if(item.enabled===false||todayN<Number(item.day||1))continue;
   const exists=data.transactions.some(t=>t.recurringId===item.id&&t.recurringMonth===ym);
@@ -1466,12 +1488,23 @@ function recurringCheck(){
   const day=Math.min(lastDay,Number(item.day||1));
   if(todayN<day)continue;
   const date=ym+'-'+String(day).padStart(2,'0');
-  data.transactions.push({id:id(),type:'income',category:item.category||'راتب',categoryParent:(item.category||'راتب').split(' / ')[0],
-   amount:n(item.amount),note:item.name||'دخل متكرر',date,method:'cash',recurringId:item.id,recurringMonth:ym});
+  const tx={id:id(),type:'income',category:item.category||'راتب',categoryParent:(item.category||'راتب').split(' / ')[0],
+   amount:n(item.amount),note:item.name||'دخل متكرر',date,method:'cash',recurringId:item.id,recurringMonth:ym};
+  data.transactions.push(tx);added.push(tx);
   changed=true;
  }
- if(changed)localStorage.setItem(KEY,JSON.stringify(data));
+ if(!changed)return false;
+ try{localStorage.setItem(KEY,JSON.stringify(data))}
+ catch(_){data.transactions=data.transactions.filter(t=>!added.includes(t));return false}
+ // v33: remember untouched auto-generated income so cloud sync can tell it apart from real edits.
+ try{
+  const prev=JSON.parse(localStorage.getItem(RECURRING_PENDING_KEY_V33)||'[]');
+  localStorage.setItem(RECURRING_PENDING_KEY_V33,JSON.stringify([...(Array.isArray(prev)?prev:[]),...added].slice(-60)));
+ }catch(_){}
+ return true;
 }
+const RECURRING_PENDING_KEY_V33='masareefi_recurring_auto_pending_official';
+window.masareefiRecurringCheck=function(){const changed=recurringCheck();if(changed){try{render()}catch(_){}}return changed};
 function createRecurring(){
  const cats=catOptions('income');
  formAction('إضافة دخل شهري متكرر',`
@@ -2820,7 +2853,7 @@ function entryKeyLogicV13(current,key){
     .catch(()=>{ /* Network-first app remains functional without service worker. */ }),{once:true});
  }
 })();
-</script><script src="./device-vault.js?v=22" defer></script><script src="./cloud-sync.js?v=23" defer></script><script id="masareefi-3d-icons-v24-js">
+</script><script src="./device-vault.js?v=22" defer></script><script src="./cloud-sync.js?v=33" defer></script><script id="masareefi-3d-icons-v24-js">
 (function(){
 'use strict';
 /* Hand-drawn SVG pictograms are embedded, fast, crisp and available offline. */
