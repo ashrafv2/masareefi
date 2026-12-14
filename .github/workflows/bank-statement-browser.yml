@@ -1,0 +1,64 @@
+name: Bank statement mobile browser checks
+
+on:
+  pull_request:
+    paths:
+      - 'bank-statement-*'
+      - 'vendor/pdfjs/**'
+      - 'index.html'
+      - 'cloud-sync.js'
+      - 'device-vault.js'
+      - 'projects.js'
+      - 'projects.css'
+      - 'sw.js'
+      - 'tests/bank-statement.browser.mjs'
+      - '.github/workflows/bank-statement-browser.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'bank-statement-*'
+      - 'vendor/pdfjs/**'
+      - 'index.html'
+      - 'cloud-sync.js'
+      - 'device-vault.js'
+      - 'projects.js'
+      - 'projects.css'
+      - 'sw.js'
+      - 'tests/bank-statement.browser.mjs'
+      - '.github/workflows/bank-statement-browser.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bank-statement-browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bank-statement-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PLAYWRIGHT_MODULE_PATH: /tmp/masareefi-browser/node_modules/playwright
+    steps:
+      - name: Check out application source
+        uses: actions/checkout@v4
+      - name: Install Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Playwright
+        run: npm install --prefix /tmp/masareefi-browser --no-audit --no-fund playwright@1.62.1
+      - name: Install Chromium and WebKit with system dependencies
+        run: node "$PLAYWRIGHT_MODULE_PATH/cli.js" install --with-deps chromium webkit
+      - name: Exercise synthetic PDF import on mobile viewports
+        run: node tests/bank-statement.browser.mjs
+      - name: Upload synthetic screenshots and browser metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bank-statement-browser-results
+          path: test-artifacts/bank-import-*
+          if-no-files-found: warn
+          retention-days: 14

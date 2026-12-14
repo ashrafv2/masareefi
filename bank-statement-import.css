@@ -1,0 +1,59 @@
+.bank-statement-launch{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;white-space:normal}
+body.bank-statement-open{overflow:hidden}
+.bank-statement-dialog{width:min(760px,calc(100% - 20px));max-width:760px;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:0;border:1px solid var(--line,#e3e9e3);border-radius:22px;background:var(--page,#f3f4f3);color:var(--text,#202a23);box-shadow:0 20px 70px #0004;overflow:hidden}
+.bank-statement-dialog[open]{display:flex;flex-direction:column}
+.bank-statement-dialog::backdrop{background:#13231bc2}
+.bank-statement-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex:none;padding:18px 18px 14px;background:var(--card,#fff);border-bottom:1px solid var(--line,#e3e9e3)}
+.bank-statement-header h2{font-size:20px;margin:0 0 4px}
+.bank-statement-header p{font-size:13px;color:var(--muted,#666);margin:0}
+.bank-statement-close{width:44px;height:44px;flex:none;border:0;border-radius:13px;font-size:28px;color:var(--text,#202a23);background:var(--theme-soft,#edf4eb)}
+.bank-statement-body{padding:14px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0}
+.bank-statement-file-panel,.bank-statement-summary,.bank-statement-row,.bank-statement-success{background:var(--card,#fff);border:1px solid var(--line,#e3e9e3);border-radius:16px;padding:14px;margin-bottom:12px}
+.bank-statement-file-panel>label,.bank-statement-alias>label{display:block;font-weight:750;font-size:14px;margin-bottom:8px}
+.bank-statement-file-panel input[type=file]{display:block;max-width:100%;width:100%;font-size:14px;min-height:46px;color:var(--text,#202a23)}
+.bank-statement-file-panel input[type=file]::file-selector-button{min-height:44px;margin:0 0 0 10px;padding:8px 12px;border:1px solid var(--theme-line,#cad9c6);border-radius:10px;background:var(--theme-soft,#edf4eb);color:var(--accent-dark,var(--green-dark,#238436));font:inherit;font-weight:700}
+.bank-statement-dialog .bank-statement-hint{font-size:12px;line-height:1.8;color:var(--muted,#666);margin:8px 0 0}
+.bank-statement-status{font-size:13px;font-weight:650;margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.bank-statement-status:empty{display:none}
+.bank-statement-status.is-error{color:var(--red,#bf574e)}
+.bank-statement-alias{padding-top:12px;margin-top:12px;border-top:1px solid var(--line,#e3e9e3)}
+.bank-statement-alias input{width:100%;min-height:46px;padding:10px 12px;font-size:16px;border:1px solid var(--line,#cad9c6);border-radius:10px;background:var(--card,#fff);color:var(--text,#202a23)}
+.bank-statement-alias .btn{margin-top:10px}
+.bank-statement-dialog progress{width:100%;margin-top:12px;accent-color:var(--accent,var(--green-dark,#238436))}
+.bank-statement-warnings{border:1px solid #b08d3c55;border-radius:14px;background:color-mix(in srgb,var(--card,#fff) 92%,#d9a441);padding:9px 12px;margin-bottom:12px}
+.bank-statement-warnings p{font-size:13px;line-height:1.8;margin:5px 0;overflow-wrap:anywhere}
+.bank-statement-summary h3{font-size:16px;margin:0 0 8px}
+.bank-statement-date-range{font-size:13px;direction:ltr;text-align:right;margin:6px 0;font-variant-numeric:tabular-nums}
+.bank-statement-totals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bank-statement-totals p{font-size:13px;font-weight:700;line-height:1.8;margin:6px 0}
+.bank-statement-selection{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.bank-statement-selection .btn{font-size:12px;min-height:42px;padding:8px 12px}
+.bank-statement-rows{display:grid;gap:10px}
+.bank-statement-row{margin:0;padding:13px}
+.bank-statement-row.is-duplicate{opacity:.72}
+.bank-statement-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bank-statement-include{display:inline-flex;align-items:center;gap:7px;min-height:40px;font-size:13px;font-weight:700}
+.bank-statement-include input{width:22px;height:22px;margin:0;accent-color:var(--accent,var(--green-dark,#238436));flex:none}
+.bank-statement-badge{font-size:11px;font-weight:700;line-height:1.7;border-radius:14px;padding:3px 8px;background:var(--theme-soft,#edf4eb);color:var(--accent-dark,var(--green-dark,#238436))}
+.bank-statement-badge.needs-review{background:color-mix(in srgb,var(--card,#fff) 87%,#d9a441);color:var(--text,#202a23)}
+.bank-statement-row h4{margin:5px 0 7px;font-size:15px;line-height:1.7;overflow-wrap:anywhere;text-align:start}
+.bank-statement-row-detail{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.bank-statement-row-detail time{font-size:13px;direction:ltr}
+.bank-statement-row-detail strong{font-size:16px;direction:ltr;unicode-bidi:isolate}
+.bank-statement-row-detail .is-debit{color:var(--red,#bf574e)}
+.bank-statement-row-detail .is-credit{color:var(--accent-dark,var(--green-dark,#238436))}
+.bank-statement-source{display:block;font-size:11px;color:var(--muted,#666);margin-top:6px}
+.bank-statement-review{font-size:12px;line-height:1.8;margin:7px 0;color:var(--text,#202a23)}
+.bank-statement-row-fields{display:grid;grid-template-columns:minmax(90px,.8fr) minmax(0,1.5fr);gap:8px;margin-top:10px}
+.bank-statement-row-fields>label{display:grid;gap:4px;font-size:12px;color:var(--muted,#666);min-width:0}
+.bank-statement-row-fields select{width:100%;min-width:0;min-height:44px;font-size:16px;padding:8px 6px;border:1px solid var(--line,#cad9c6);border-radius:10px;background:var(--card,#fff);color:var(--text,#202a23)}
+.bank-statement-more{display:block;width:100%;margin:12px 0 0}
+.bank-statement-success{margin-top:14px;border-color:var(--accent,var(--green-dark,#238436))}
+.bank-statement-success h3{font-size:17px;margin:0 0 7px}
+.bank-statement-success p{font-size:13px;line-height:1.8;margin:0 0 10px}
+.bank-statement-footer{flex:none;padding:12px 16px max(12px,env(safe-area-inset-bottom));background:var(--card,#fff);border-top:1px solid var(--line,#e3e9e3)}
+.bank-statement-footer p{font-size:12px;line-height:1.8;margin:0 0 8px;overflow-wrap:anywhere}
+.bank-statement-footer .btn{width:100%;min-height:48px}
+.bank-statement-dialog [hidden]{display:none!important}
+@media(max-width:420px){.bank-statement-dialog{width:calc(100% - 12px);max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:18px}.bank-statement-header{padding:14px 12px}.bank-statement-body{padding:10px}.bank-statement-totals{grid-template-columns:1fr;gap:0}.bank-statement-totals p{margin:3px 0}.bank-statement-footer{padding-right:12px;padding-left:12px}.bank-statement-row-fields{grid-template-columns:minmax(80px,.8fr) minmax(0,1.4fr)}}
+.bank-insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.bank-insights-grid label{display:grid;gap:5px;min-width:0;font-size:12px}.bank-insights-grid input,.bank-insights-grid select{width:100%;min-width:0;min-height:44px;font-size:16px;padding:7px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}.bank-insights-line{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:12px;padding:10px;margin:7px 0;overflow-wrap:anywhere}.bank-insights-line small{color:var(--muted);font-size:12px}.bank-insights-line button{align-self:flex-start;min-height:44px}.bank-insights [hidden]{display:none!important}.bank-insights #biEdit{border:1px solid var(--theme-line);padding:12px;border-radius:14px;margin-top:14px}.bank-insights #biStatus{overflow-wrap:anywhere;font-size:13px}.bank-insights h3{font-size:16px}@media(max-width:350px){.bank-insights-grid{grid-template-columns:1fr}}

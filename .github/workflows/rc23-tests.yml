@@ -11,6 +11,8 @@ on:
       - 'firestore.rules'
       - 'projects.js'
       - 'projects.css'
+      - 'bank-statement-*'
+      - 'vendor/pdfjs/**'
       - 'tests/**'
       - '.github/workflows/rc23-tests.yml'
   pull_request:
@@ -22,6 +24,8 @@ on:
       - 'firestore.rules'
       - 'projects.js'
       - 'projects.css'
+      - 'bank-statement-*'
+      - 'vendor/pdfjs/**'
       - 'tests/**'
 
 permissions:
