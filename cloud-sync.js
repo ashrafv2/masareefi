@@ -329,7 +329,7 @@ function nonempty(){
 function selectedUI(){
  const modal=document.querySelector('#modal[open]');
  const syncDialog=!!(modal&&E('syncCurrentStatusV19'));
- const editing=!!document.querySelector('#entryFullV13[open],#smartPasteDialog[open]')||
+ const editing=!!document.querySelector('#entryFullV13[open],#smartPasteDialog[open],#bankStatementDialog[open]')||
   !!(modal&&!syncDialog);
  const focused=document.activeElement;
  const writing=!!focused&&typeof focused.matches==='function'&&
