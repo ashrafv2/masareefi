@@ -513,7 +513,7 @@ async function uploadSnapshot(existing,epoch=session.generation){
  session.active=true;
  if((await currentHash())!==hash)session.pending=true;
  setNotice(session.pending?'✓ تم رفع النسخة السابقة؛ توجد تعديلات أحدث بانتظار المزامنة.':
-  '✓ تمت مزامنة البيانات المالية المشفرة بنجاح. '+new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'}));
+  '✓ تمت مزامنة البيانات المالية المشفرة بنجاح. '+new Date().toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit'}));
 }
 async function synchronize(force,choice=''){
  if(!session.uid)return setNotice('سجّل الدخول أولًا إلى حساب المزامنة.');

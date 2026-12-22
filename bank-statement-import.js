@@ -14,6 +14,10 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function() {
   'use strict';
   const MAX_CENTS = 9999999999900;
+  /* Release 34: same display locale and bidi isolation as index.html (display only). */
+  const DISPLAY_LOCALE = 'ar-SA-u-nu-latn';
+  const bidiText = s => '\u2067' + s + '\u2069';
+  const dateText = v => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '')); if (!m) return String(v || ''); return bidiText(new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(DISPLAY_LOCALE, { calendar: 'gregory', day: 'numeric', month: 'long', year: 'numeric' })); };
   const MAX_ROWS = 5000;
   const clone = value => JSON.parse(JSON.stringify(value));
   const cleanText = value => String(value == null ? '' : value)
@@ -343,7 +347,7 @@
     button.type='button'; button.className='btn secondary bank-statement-launch';
     button.textContent='البنوك والبطاقات والمتاجر'; button.id='bankInsightsOpen';
     launch.insertAdjacentElement('afterend',button);
-    const money = cents => (cents/100).toLocaleString('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2})+' ر.س';
+    const money = cents => bidiText((cents/100).toLocaleString(DISPLAY_LOCALE,{minimumFractionDigits:2,maximumFractionDigits:2})+' ر.س');
     button.addEventListener('click',()=>{
       let snapshot;
       try {snapshot=host.snapshot();} catch (error) {alert(error.message);return;}
@@ -381,9 +385,9 @@
           if(result.merchants.length>30)line(E('Merchants'),'أعلى 30 جهة','ضيّق الفترة أو ابحث بالاسم لعرض جهة محددة.');
           if(!result.merchants.length)line(E('Merchants'),'لا توجد مصروفات بأوصاف قابلة للتجميع','');
           for(const row of result.rows.slice(0,limit)){
-            const labels=paymentLabels(row), item=line(E('Rows'),safeMerchant(row.note),[row.date,money(Math.round(Number(row.amount)*100)),row.type==='income'?'دخل':'مصروف',labels.bank,labels.account,labels.card].filter(Boolean).join(' · '));
+            const labels=paymentLabels(row), item=line(E('Rows'),safeMerchant(row.note),[dateText(row.date),money(Math.round(Number(row.amount)*100)),row.type==='income'?'دخل':'مصروف',labels.bank,labels.account,labels.card].filter(Boolean).join(' · '));
             const edit=document.createElement('button');edit.type='button';edit.className='btn secondary';edit.textContent='تخصيص';item.append(edit);
-            edit.onclick=()=>{editing=row.id;E('Edit').hidden=false;E('EditTitle').textContent=safeMerchant(row.note)+' · '+row.date; E('EditBank').value=labels.bank;E('EditAccount').value=labels.account;E('EditCard').value=labels.card;E('Edit').scrollIntoView({block:'nearest'});};
+            edit.onclick=()=>{editing=row.id;E('Edit').hidden=false;E('EditTitle').textContent=safeMerchant(row.note)+' · '+dateText(row.date); E('EditBank').value=labels.bank;E('EditAccount').value=labels.account;E('EditCard').value=labels.card;E('Edit').scrollIntoView({block:'nearest'});};
           }
           E('More').hidden=result.rows.length<=limit;
         } catch(error){E('Status').textContent=error.message;for(const key of ['Totals','Merchants','Rows'])E(key).replaceChildren();E('More').hidden=true;}
@@ -458,7 +462,7 @@
     ].join('');
     document.body.appendChild(dialog);
     const node = name => document.getElementById('bankStatement' + name);
-    const money = cents => (Math.abs(cents) / 100).toLocaleString('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س';
+    const money = cents => bidiText((Math.abs(cents) / 100).toLocaleString(DISPLAY_LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س');
     let parsed = null, drafts = [], categories = {}, preview = null, undoToken = null, abort = null;
     let generation = 0, busy = false, visibleCount = 100, imported = false;
     function status(message, error) {
@@ -505,7 +509,7 @@
       box.replaceChildren(); box.hidden = false;
       addText(box, 'h3', 'البنك الأهلي السعودي · ' + drafts.length + ' عملية');
       if (parsed.source.accountLabel) addText(box, 'p', 'الحساب: ' + cleanText(parsed.source.accountLabel), 'bank-statement-hint');
-      if (summary.firstDate && summary.lastDate) addText(box, 'p', summary.firstDate + ' — ' + summary.lastDate, 'bank-statement-date-range');
+      if (summary.firstDate && summary.lastDate) addText(box, 'p', dateText(summary.firstDate) + ' — ' + dateText(summary.lastDate), 'bank-statement-date-range');
       const totals = document.createElement('div'); totals.className = 'bank-statement-totals'; box.appendChild(totals);
       addText(totals, 'p', 'إجمالي الصادر في الكشف: ' + money(Number(summary.totalDebitsCents) || 0));
       addText(totals, 'p', 'إجمالي الوارد في الكشف: ' + money(Number(summary.totalCreditsCents) || 0));
@@ -536,8 +540,8 @@
       addText(head, 'span', badgeText, 'bank-statement-badge' + (review ? ' needs-review' : ''));
       const title = addText(card, 'h4', row.merchant); title.dir = 'auto';
       const detail = document.createElement('div'); detail.className = 'bank-statement-row-detail'; card.appendChild(detail);
-      const time = addText(detail, 'time', row.date); time.dateTime = row.date;
-      addText(detail, 'strong', (row.amountCents < 0 ? '− ' : '+ ') + money(row.amountCents), row.amountCents < 0 ? 'is-debit' : 'is-credit');
+      const time = addText(detail, 'time', dateText(row.date)); time.dateTime = row.date;
+      addText(detail, 'strong', bidiText((row.amountCents < 0 ? '−' : '+') + (Math.abs(row.amountCents) / 100).toLocaleString(DISPLAY_LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س'), row.amountCents < 0 ? 'is-debit' : 'is-credit');
       addText(card, 'small', 'الصفحة ' + row.sourcePage + ' · العملية ' + (Number(row.sourceIndex) + 1) + ' في الكشف', 'bank-statement-source');
       if (row.duplicate === 'possible') addText(card, 'p', 'توجد عملية في سجلك بالتاريخ والمبلغ ونوع الحركة نفسه. قد يختلف اسم الجهة بين الرسالة والكشف؛ حدّدها إذا كانت عملية أخرى.', 'bank-statement-review');
       for (const reason of row.reviewReasons) addText(card, 'p', reason, 'bank-statement-review');
