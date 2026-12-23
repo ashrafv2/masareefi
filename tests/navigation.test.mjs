@@ -59,7 +59,7 @@ test('settings keeps only real settings', () => {
     assert.ok(settings.includes(`id="${kept}"`), kept + ' missing from settings');
   }
   assert.ok(settings.includes('data-go="backup"'), 'backup entry missing from settings');
-  assert.match(settings, /ما الجديد في الإصدار 35؟/);
+  assert.match(settings, /ما الجديد في الإصدار 36؟/);
 });
 
 test('every page still exists and stays reachable by its original name', () => {
@@ -79,10 +79,10 @@ test('unnamed duplicate header shortcuts are gone', () => {
   assert.ok(!header.includes('class="iconbtn"'), 'header shortcut icons remain');
 });
 
-test('release 35 markers and untouched storage keys', () => {
-  assert.match(app, /الإصدار 35 · 23 ديسمبر 2026/);
-  assert.match(worker, /masareefi-official-shell-v35-20261223-r1/);
-  assert.match(readme, /الإصدار الرسمي 35/);
+test('release 36 markers and untouched storage keys', () => {
+  assert.match(app, /الإصدار 36 · 23 ديسمبر 2026/);
+  assert.match(worker, /masareefi-official-shell-v36-20261223-r1/);
+  assert.match(readme, /الإصدار الرسمي 36/);
   assert.match(app, /const KEY='masareefi_v2_official'/);
   assert.match(app, /masareefi_v2_receipts_official/);
 });

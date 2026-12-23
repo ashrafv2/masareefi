@@ -70,8 +70,8 @@ test('storage, inputs and CSV formats are untouched by display formatting', () =
 });
 
 test('release 34 version, cache and readme agree', () => {
-  assert.match(app, /الإصدار 35 · 23 ديسمبر 2026/);
-  assert.match(app, /ما الجديد في الإصدار 35؟/);
-  assert.match(worker, /masareefi-official-shell-v35-20261223-r1/);
-  assert.match(readme, /الإصدار الرسمي 35 \(23 ديسمبر 2026\)/);
+  assert.match(app, /الإصدار 36 · 23 ديسمبر 2026/);
+  assert.match(app, /ما الجديد في الإصدار 36؟/);
+  assert.match(worker, /masareefi-official-shell-v36-20261223-r1/);
+  assert.match(readme, /الإصدار الرسمي 36 \(23 ديسمبر 2026\)/);
 });

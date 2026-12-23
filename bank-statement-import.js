@@ -115,9 +115,9 @@
     if (remembered) return remembered.category;
     const mcc = String(row.mcc || ''), text = cleanText(row.merchant + ' ' + (row.description || ''));
     const hints = [];
-    if (/^(581[1-4])$/.test(mcc) || /مطعم|بيك|كوفي|قهو|restaurant|coffee|albaik/i.test(text)) hints.push(/مطاعم|الطعام|غذاء|وجبات/);
-    if (/^(5411|5499|5422)$/.test(mcc) || /بقال|تموين|مقاضي|grocery|supermarket/i.test(text)) hints.push(/مقاضي|غذاء|الطعام/);
-    if (/^(5541|5542)$/.test(mcc) || /بنزين|وقود|fuel|petrol/i.test(text)) hints.push(/بنزين|وقود|النقل والسيارة|السيارة/);
+    if (/^(581[1-4])$/.test(mcc) || /مطعم|بيك|كوفي|قهو|restaurant|coffee|albaik/i.test(text)) hints.push(/مطاعم|الطعام|وجبات/);
+    if (/^(5411|5499|5422)$/.test(mcc) || /بقال|تموين|مقاضي|grocery|supermarket/i.test(text)) hints.push(/مقاضي|الطعام/);
+    if (/^(5541|5542)$/.test(mcc) || /بنزين|وقود|fuel|petrol/i.test(text)) hints.push(/وقود|السيارة/);
     if (mcc === '5912' || /صيدل|pharmacy|aldawaa|nahdi/i.test(text)) hints.push(/صيدلية|الصحة|صحي/);
     if (/^(481[246])$/.test(mcc) || /موبايلي|اتصالات|mobily|\bstc\b/i.test(text)) hints.push(/جوال|اتصالات|الاشتراكات|فواتير/);
     if (type === 'income' && /راتب|salary|payroll/i.test(text)) hints.push(/راتب/);
