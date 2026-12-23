@@ -195,11 +195,11 @@ test('root cause fixed: defaults, starter, enhancements and order are canonical'
   assert.ok(!app.includes('النقل والسيارة|السيارة'), 'bank hint still targets legacy name');
 });
 
-test('release 36 markers and untouched storage keys', () => {
-  assert.match(app, /الإصدار 36 · 23 ديسمبر 2026/);
-  assert.match(app, /ما الجديد في الإصدار 36؟/);
-  assert.match(worker, /masareefi-official-shell-v36-20261223-r1/);
-  assert.match(readme, /الإصدار الرسمي 36/);
+test('release 37 markers and untouched storage keys', () => {
+  assert.match(app, /الإصدار 37 · 23 ديسمبر 2026/);
+  assert.match(app, /ما الجديد في الإصدار 37؟/);
+  assert.match(worker, /masareefi-official-shell-v37-20261223-r1/);
+  assert.match(readme, /الإصدار الرسمي 37/);
   assert.match(app, /const KEY='masareefi_v2_official'/);
   assert.match(app, /masareefi_v2_receipts_official/);
 });

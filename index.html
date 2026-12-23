@@ -351,7 +351,80 @@ body.entry-v13-open{overflow:hidden}
 .more-item .more-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:12px;background:var(--theme-soft);font-size:18px}
 .more-item .more-arrow{color:var(--muted);font-size:20px}
 .settingsitem{min-height:52px}
-</style><link rel="stylesheet" href="./projects.css?v=32.3"><link rel="stylesheet" href="./bank-statement-import.css?v=33"></head><body><div class="shell">
+</style><style id="ux-phase4-5-v37">
+/* Release 37 (UX phases 4+5): visual safety, labels, entry/reports polish,
+   guided empty states, onboarding, accessibility. Display only. */
+:root{--income-color:#1e7d32;--expense-color:#c0392b;--muted:#54645a}
+.positive{color:var(--income-color)!important}
+.negative{color:var(--expense-color)!important}
+/* readable secondary text */
+.hint,.footnote,.rowmain small,button.tx-detail-trigger .rowmain small,.v12-sectionbar small,
+.v12-assets-grid small,.v12-assets-note,.v12-version,.report-legend,.monthcol small,
+.report-table-row,.gate-intro-v15,.gate-results-v15,.entry-v13-field-text small,
+.entry-v13-expression,.entry-v13-amount-label,.tree-title,.more-group>h3{font-size:13px!important;line-height:1.65}
+.triplet small{font-size:13px}
+.empty{color:#54645a}
+/* touch targets >=44px */
+.subtlelink{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 10px;font-size:13px}
+.account-menu{font-size:20px}
+.dialoghead button{min-width:44px;min-height:44px}
+.monthbar button,.v12-monthbar button{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important}
+.pill{min-height:44px}
+.actions .btn{min-height:44px}
+.entry-v13-type button{min-height:44px!important}
+.entry-v13-pad button{min-height:44px!important}
+.entry-v13-back{min-height:44px!important}
+.bottom button{font-size:12px}
+/* labels & hints */
+.paste-hint{display:block;font-size:13px!important;font-weight:600;color:var(--muted);margin-top:2px}
+.page-hint,.accounts-hint{margin:0 2px 12px}
+.tx-kind{font-size:13px;font-weight:700}
+/* danger zone */
+.danger-zone{margin-top:26px;border:1.5px solid #e5b4ae;background:#fff6f5;border-radius:18px;padding:16px}
+.danger-zone h3{margin:0 0 6px;color:#a52c27;font-size:16px}
+.danger-zone p{margin:0 0 12px;font-size:13px;line-height:1.8;color:#7a3a35}
+.danger-action{display:block;width:100%;margin-top:9px;min-height:48px;border:1px solid #e9b2ae}
+.danger-action[hidden]{display:none}
+/* backup */
+.backup-title{margin:0 0 4px;font-size:16px}
+.backup-help{margin:0;font-size:13px;line-height:1.8;color:var(--muted)}
+.file-pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;min-height:48px}
+.file-pick-btn{background:var(--theme-soft);color:var(--accent-dark);border:1px solid var(--theme-line);border-radius:12px;padding:11px 16px;font-weight:750;font-size:14px}
+.file-pick-name{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.field:has(.file-pick){position:relative}
+.file-pick-input{position:absolute;width:1px;height:1px;opacity:0}
+.field:focus-within .file-pick-btn{outline:2px solid var(--green-dark);outline-offset:2px}
+/* guided empty states + onboarding */
+.guided-empty p{margin:0 0 12px;line-height:1.8}
+.guided-empty .btn{min-height:46px}
+.onboarding{border:1.5px solid var(--theme-line)}
+.onboarding-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.onboarding-head h2{margin:0;font-size:17px}
+.onboarding-close{border:0;background:none;font-size:26px;color:var(--muted);min-width:44px;min-height:44px}
+.onboarding-steps{list-style:none;margin:12px 0 2px;padding:0;display:grid;gap:8px}
+.onboarding-steps .btn{width:100%;min-height:48px;text-align:right}
+/* saved toast */
+.saved-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 14px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;background:#17351f;color:#fff;border-radius:15px;padding:8px 10px 8px 16px;box-shadow:0 10px 30px #0c241355;max-width:calc(100% - 24px);font-weight:750}
+.saved-toast[hidden]{display:none}
+.saved-toast button{border:0;border-radius:11px;min-height:44px;min-width:44px;padding:8px 14px;font-weight:800}
+#savedToastUndo{background:#fff;color:#17351f}
+#savedToastClose{background:transparent;color:#fff;font-size:22px;padding:8px 6px}
+/* entry pad: smooth collapse to the single save button while typing a note */
+.entry-v13-pad{transition:opacity .25s ease,transform .25s ease}
+.entry-v13.note-focused .entry-v13-pad{display:grid!important;grid-template-columns:1fr!important;opacity:1}
+.entry-v13.note-focused .entry-v13-pad button:not(#entrySaveV13){display:none!important}
+.entry-v13.note-focused #entrySaveV13{min-height:52px!important;font-size:17px!important}
+.entry-v13.note-focused .entry-v13-scroll{padding-bottom:14px}
+/* reports */
+.monthly-legend{grid-column:1/-1;display:flex;gap:18px;justify-content:center;font-size:13px;font-weight:700;padding-bottom:4px}
+.monthly-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+.legend-income{background:var(--income-color)}
+.legend-expense{background:var(--expense-color)}
+.monthvalues{display:grid;justify-items:center;font-size:12px;font-weight:750;line-height:1.5;direction:ltr}
+.monthly-chart{min-height:196px}
+@media(prefers-reduced-motion:reduce){.entry-v13-pad{transition:none}}
+</style>
+<link rel="stylesheet" href="./projects.css?v=37"><link rel="stylesheet" href="./bank-statement-import.css?v=37"></head><body><div class="shell">
 <header class="head v12-head">
   <div class="headtop v12-top">
     <strong class="brand">مصاريفي <span class="reference-brand-icon" aria-hidden="true"></span></strong>
@@ -390,10 +463,11 @@ body.entry-v13-open{overflow:hidden}
     </div>
     <div class="smart-paste-home" role="group" aria-label="لصق رسالة بنكية">
       <button type="button" id="smartPasteHomeOpen" class="smart-paste-home-button">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="15" height="17" rx="2"/><path d="M9 5h7V3H9zM9 12h7M9 16h5"/></svg><span>لصق رسالة</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="15" height="17" rx="2"/><path d="M9 5h7V3H9zM9 12h7M9 16h5"/></svg><span>لصق رسالة</span><small class="paste-hint">لرسائل البنك</small>
       </button>
     </div>
   </div>
+  <div id="onboardingCard"></div>
   <button type="button" class="asset-home-link" data-go="assets"><span aria-hidden="true">🚘</span><span><b>المشاريع والأصول</b><small>الإيرادات ومصاريف التشغيل وصافي العائد</small></span><span aria-hidden="true">‹</span></button>
   <section class="card reference-overview" aria-labelledby="overviewTitle"><div class="sectionbar"><h2 id="overviewTitle">نظرة سريعة</h2><button class="subtlelink" data-go="reports">التقارير ‹</button></div><div id="homeOverview"></div></section>
   <section class="card reference-goals" aria-labelledby="homeGoalsTitle"><div class="sectionbar"><h2 id="homeGoalsTitle">أهداف الادخار 🎯</h2><button class="subtlelink" data-go="goals">عرض الكل ‹</button></div><div id="homeGoals"></div></section>
@@ -424,12 +498,12 @@ body.entry-v13-open{overflow:hidden}
   <span id="sumNet" hidden></span>
 </section>
 <section class="page" id="p-transactions"><div class="screenhead"><h2>الدخل والمصروفات</h2><button class="btn secondary" data-open-entry="expense">＋ إضافة</button></div><button type="button" id="bankStatementOpen" class="btn secondary bank-statement-launch">استيراد كشف بنك</button><div class="pills"><button class="pill active" data-filter="all">الكل</button><button class="pill" data-filter="income">الدخل</button><button class="pill" data-filter="expense">المصروفات</button></div><div class="card" id="allTransactions"></div></section>
-<section class="page" id="p-savings"><div class="screenhead"><h2>حساب الادخار</h2><button class="btn secondary" id="addAccountBtn">＋ حساب</button></div><div class="card"><div class="hint">مدخراتي (المبالغ الموجودة في الحسابات)</div><div id="savingsTotal" class="moneybig"></div><div class="finance-divider"></div><div class="finance-amount-row"><span>مستحقاتي غير المحصلة</span><strong id="savingsOwedTotal"></strong></div><div class="finance-divider"></div><div class="finance-total-label">إجمالي المدخرات والمستحقات</div><div id="savingsCombinedTotal" class="moneybig"></div><div class="hint">المجموع = أرصدة الادخار + المبالغ المستحقة لك. المستحقات ليست نقدًا متاحًا قبل تحصيلها.</div></div><div class="sectionbar"><h2>حساباتي</h2></div><div class="card" id="accountsList"></div><div class="mini-actions"><button id="depositBtn">＋ إيداع</button><button id="withdrawBtn">− سحب</button><button id="transferBtn">⇄ تحويل</button></div><div class="sectionbar"><h2>سجل الادخار</h2><button type="button" class="btn danger" id="clearSavingsHistory">حذف كامل السجل</button></div><div class="card" id="savingHistory"></div></section>
-<section class="page" id="p-receivables"><div class="screenhead"><h2>مبالغ مستحقة لي</h2><button class="btn secondary" id="addReceivableBtn">＋ دين</button></div><div class="card"><div class="hint">إجمالي المبالغ المستحقة لك وغير المحصلة</div><div class="moneybig" id="owedTotal"></div><div class="finance-divider"></div><div class="finance-amount-row"><span>المدخرات الحالية</span><strong id="receivablesSavingsTotal"></strong></div><div class="finance-amount-row finance-overall"><span>إجمالي المدخرات والمستحقات</span><strong id="receivablesCombinedTotal"></strong></div></div><div class="card" id="receivablesList"></div></section>
+<section class="page" id="p-savings"><div class="screenhead"><h2>حساب الادخار</h2><button class="btn secondary" id="addAccountBtn">＋ حساب ادخار</button></div><div class="card"><div class="hint">مدخراتي (المبالغ الموجودة في الحسابات)</div><div id="savingsTotal" class="moneybig"></div><div class="finance-divider"></div><div class="finance-amount-row"><span>مستحقاتي غير المحصلة</span><strong id="savingsOwedTotal"></strong></div><div class="finance-divider"></div><div class="finance-total-label">إجمالي المدخرات والمستحقات</div><div id="savingsCombinedTotal" class="moneybig"></div><div class="hint">المجموع = أرصدة الادخار + المبالغ المستحقة لك. المستحقات ليست نقدًا متاحًا قبل تحصيلها.</div></div><div class="sectionbar"><h2>حساباتي</h2></div><p class="hint accounts-hint">الحساب البنكي: رصيدك في البنك. المحفظة (كاش): النقد الذي بيدك. الرصيد بجانب كل حساب.</p><div class="card" id="accountsList"></div><div class="mini-actions"><button id="depositBtn">＋ إيداع</button><button id="withdrawBtn">− سحب</button><button id="transferBtn">⇄ تحويل</button></div><div class="sectionbar"><h2>سجل الادخار</h2></div><div class="card" id="savingHistory"></div></section>
+<section class="page" id="p-receivables"><div class="screenhead"><h2>ديون لي</h2><button class="btn secondary" id="addReceivableBtn">＋ دين لي</button></div><p class="hint page-hint">مبالغ أقرضتها لغيرك وتنتظر تحصيلها. تختلف عن «ديون عليّ والأقساط» التي تدفعها أنت.</p><div class="card"><div class="hint">إجمالي المبالغ المستحقة لك وغير المحصلة</div><div class="moneybig" id="owedTotal"></div><div class="finance-divider"></div><div class="finance-amount-row"><span>المدخرات الحالية</span><strong id="receivablesSavingsTotal"></strong></div><div class="finance-amount-row finance-overall"><span>إجمالي المدخرات والمستحقات</span><strong id="receivablesCombinedTotal"></strong></div></div><div class="card" id="receivablesList"></div></section>
 <section class="page" id="p-budget"><div class="screenhead"><h2>ميزانية دورة الراتب</h2></div><div class="card"><div class="field"><label>تصنيف المصروف</label><select id="budgetCategory"></select></div><div class="field"><label>الحد للدورة (ريال)</label><input type="number" min="0.01" step="0.01" id="budgetAmount"></div><button class="btn" id="setBudget">حفظ الحد</button></div><div class="card" id="budgetList"></div></section>
-<section class="page" id="p-goals"><div class="screenhead"><h2>أهداف الادخار</h2><button class="btn secondary" id="addGoalBtn">＋ هدف</button></div><div class="card" id="goalsList"></div></section>
-<section class="page" id="p-debts"><div class="screenhead"><h2>الأقساط والديون</h2><button class="btn secondary" id="addDebtBtn">＋ التزام</button></div><div class="card" id="debtsList"></div></section>
-<section class="page" id="p-assets"><div class="screenhead"><h2>المشاريع والأصول</h2><div class="actions"><button class="btn secondary" id="addBusinessProject">＋ مشروع</button><button class="btn secondary" id="addIncomeAsset">＋ أصل</button></div></div><div class="notice" style="margin-bottom:12px">أنشئ مشروعًا بحساب مالي مستقل، واربط به السيارة أو المعدات. تتبّع الأجهزة والمبيعات والصيانة والسكراب، وافصل السيولة عن الربح والمخزون. شراء الأصل يُسجّل سحبًا من الادخار أو التزام تمويل، دون احتساب كامل ثمنه مصروف تشغيل.</div><div id="businessProjects"></div><div class="sectionbar"><h2>الأصول والمعدات</h2></div><div class="card" id="incomeAssetsSummary"></div><div id="incomeAssetsList"></div></section>
+<section class="page" id="p-goals"><div class="screenhead"><h2>أهداف الادخار</h2><button class="btn secondary" id="addGoalBtn">＋ هدف ادخار</button></div><div class="card" id="goalsList"></div></section>
+<section class="page" id="p-debts"><div class="screenhead"><h2>ديون عليّ والأقساط</h2><button class="btn secondary" id="addDebtBtn">＋ دين عليّ</button></div><p class="hint page-hint">التزامات وأقساط تدفعها لغيرك. تختلف عن «ديون لي» التي تحصّلها من غيرك.</p><div class="card" id="debtsList"></div></section>
+<section class="page" id="p-assets"><div class="screenhead"><h2>المشاريع والأصول</h2><div class="actions"><button class="btn secondary" id="addBusinessProject">＋ مشروع</button><button class="btn secondary" id="addIncomeAsset">＋ أصل</button></div></div><div class="notice" style="margin-bottom:12px">مشروع بحساب مستقل يفصل السيولة عن الربح والمخزون، وشراء الأصل لا يُحتسب مصروف تشغيل.</div><div id="businessProjects"></div><div class="sectionbar"><h2>الأصول والمعدات</h2></div><div class="card" id="incomeAssetsSummary"></div><div id="incomeAssetsList"></div></section>
 <section class="page" id="p-reports"><div class="screenhead"><h2>التقارير والتحليل</h2></div>
 <div class="tabactions"><button id="reportSummaryTab" class="active">ملخص</button><button id="reportDetailTab">تفاصيل</button></div>
 <div id="reportSummaryArea"><div class="card"><div class="triplet" style="box-shadow:none"><div><strong id="reportExp">0</strong><small>المصروفات</small></div><div><strong id="reportInc">0</strong><small>الدخل</small></div><div><strong id="reportNet">0</strong><small>المتبقي</small></div></div><h3>المصروفات حسب التصنيف</h3><div id="reportCats"></div>
@@ -449,11 +523,11 @@ body.entry-v13-open{overflow:hidden}
  <div class="card" id="recurringList"></div>
  <div class="notice">يُسجّل الدخل المتكرر في تاريخ استحقاقه عند فتح التطبيق في ذلك اليوم أو بعده. لن تُنشأ العملية مرتين للشهر نفسه.</div>
 </section>
-<section class="page" id="p-more"><div class="screenhead"><h2>المزيد</h2></div><div class="more-group"><h3>أموالي</h3><div class="card more-list"><button class="settingsitem more-item" data-go="reports"><span class="more-label"><span class="more-icon" aria-hidden="true">📊</span>التقارير</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="budget"><span class="more-label"><span class="more-icon" aria-hidden="true">🎯</span>الميزانية</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="goals"><span class="more-label"><span class="more-icon" aria-hidden="true">🏆</span>الأهداف الادخارية</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="receivables"><span class="more-label"><span class="more-icon" aria-hidden="true">⇣</span>مستحقاتي</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="debts"><span class="more-label"><span class="more-icon" aria-hidden="true">🧾</span>الأقساط والديون</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="incomeLedger"><span class="more-label"><span class="more-icon" aria-hidden="true">💰</span>سجل الدخل والراتب المتكرر</span><span class="more-arrow" aria-hidden="true">‹</span></button></div></div><div class="more-group"><h3>أعمالي وممتلكاتي</h3><div class="card more-list"><button class="settingsitem more-item" data-go="assets"><span class="more-label"><span class="more-icon" aria-hidden="true">🚘</span>المشاريع والأصول</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="receipts"><span class="more-label"><span class="more-icon" aria-hidden="true">🗂️</span>أرشيف الفواتير</span><span class="more-arrow" aria-hidden="true">‹</span></button></div></div><div class="more-group"><h3>التطبيق</h3><div class="card more-list"><button class="settingsitem more-item" data-go="settings"><span class="more-label"><span class="more-icon" aria-hidden="true">⚙️</span>الإعدادات</span><span class="more-arrow" aria-hidden="true">‹</span></button></div></div></section>
-<section class="page" id="p-settings"><div class="screenhead"><h2>الإعدادات</h2></div><p class="v12-version">مصاريفي 2.0 · الإصدار 36 · 23 ديسمبر 2026</p><details class="notice" style="margin-bottom:12px"><summary>ما الجديد في الإصدار 36؟</summary><p>دمجنا التصنيفات المكررة في تصنيفات موحدة: «غذاء ومقاضي» صارت ضمن «الطعام»، و«السكن والفواتير» ضمن «المنزل»، و«النقل والسيارة» ضمن «السيارة»، وتصنيفات الدخل المكررة ضمن مجموعاتها، مع توحيد فرعيات مثل القهوة والوقود. عملياتك وميزانياتك انتقلت تلقائيًا للتصنيف الموحد، دون أي تغيير في المبالغ أو التواريخ أو الأرصدة. يُنصح بحفظ نسخة احتياطية قبل التحديث كالعادة.</p><p><b>في الإصدار 35:</b></p><p>شريط سفلي أبسط من خمسة عناصر مع زر «إضافة» في المنتصف يفتح تسجيل العملية من أي شاشة، وقسم «المزيد» يجمع التقارير والميزانية والأهداف ومستحقاتي والأقساط والمشاريع والفواتير والإعدادات، وصارت الإعدادات للإعدادات فقط. تغيير في التنقل فقط، دون أي تغيير في بياناتك أو أرصدتك.</p><p><b>في الإصدار 34:</b></p><p>توحيد عرض الأرقام على الأرقام الغربية (123) في كل الشاشات، مع إصلاح اتجاه المبالغ والنسب والتواريخ حتى تظهر العملة والإشارة في مكانها الصحيح. تغيير في العرض فقط، دون أي تغيير في بياناتك أو أرصدتك.</p><p>استيراد سجل العمليات من البنك الأهلي بصيغة PDF، مع معاينة وتعديل التصنيف وكشف التكرار قبل الحفظ، وتراجع فوري عن دفعة الاستيراد. قراءة الملف تتم داخل جهازك.</p><p>اختيار التصنيفات بأقسام مختصرة وبحث والأكثر استخدامًا، وفصل تصنيفات مصاريف السيارة والمشروع عن التصنيفات الشخصية.</p><p>خيار إيقاف الاستهلاك التقديري من إعدادات المشروع، دون تغيير ثمن الشراء أو الأرصدة والمصاريف الفعلية.</p><p>فصل عرض تكاليف السيارة والأجهزة وإصلاحها والمصاريف العامة، مع إجماليات واختيار قسم المصروف وزر مصروف السيارة، دون تكرار الخصم من الربح.</p><p>إضافة المشاريع بحساب مالي مستقل، وتتبع الأجهزة والمخزون والإصلاح والبيع والسكراب والمستحقات والالتزامات، مع فصل السيولة عن الربح والاستهلاك. إضافة إلغاء شراء الأصل ورد أثره للحساب الأصلي، ومراجعة سحوبات شراء قديمة غير مرتبطة.</p><p>الأصول والمشاريع متاحة من قسم «المزيد» والرئيسية، مع أزرار تعديل وحذف للأصول وعملياتها وتحديث حركات الشراء والتمويل المرتبطة عند تعديل التكلفة.</p><p>خيار حذف كامل سجل الادخار للتجارب، مع نسخة احتياطية اختيارية وزر حذف وتأكيد نهائي قبل تصفير أرصدة الادخار، دون حذف بقية بيانات التطبيق.</p><p>تعديل حركات سجل الادخار بالضغط عليها: المبلغ والحساب والتاريخ والوصف، مع تحديث الأرصدة والمستحقات والأصول المرتبطة والتحقق قبل الحفظ.</p><p>بطاقة تفاصيل تفاعلية للعمليات مع حركة فتح وإغلاق وقائمة للتعديل والحذف، وتنسيق جديد لإضافة المصروف مع زر حفظ متاح أثناء كتابة الوصف.</p><p>تحديث الرئيسية ببطاقات متدرجة ومحفظة ثلاثية الأبعاد، وملخص مصروفات دورة الراتب وأهداف الادخار. ألوان التصميم تتبع اختيارك من الإعدادات.</p><p>إضافة قسم الأصول المدرة للدخل: تكلفة الاقتناء، مصدر التمويل، إيرادات ومصاريف التشغيل، وصافي العائد. يمكن دفع مصروف التشغيل من حساب ادخار وتسجيله ضمن الأصل وسجل الادخار.</p><p>رقم الإصدار أعلاه يخص النسخة المفتوحة على جهازك.</p></details><div class="notice" style="margin-bottom:12px">اختر أحد الإعدادات التالية. كل خيار يفتح شاشة أو نافذة يمكن استخدامها مباشرة.</div><div class="card settingslist"><button class="settingsitem" id="manageCategories">التصنيفات الرئيسية والفرعية <span>‹</span></button><button class="settingsitem" id="merchantLogosSettingsV17" type="button">🏷️ شعارات المتاجر والجهات <span>‹</span></button>
+<section class="page" id="p-more"><div class="screenhead"><h2>المزيد</h2></div><div class="more-group"><h3>أموالي</h3><div class="card more-list"><button class="settingsitem more-item" data-go="reports"><span class="more-label"><span class="more-icon" aria-hidden="true">📊</span>التقارير</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="budget"><span class="more-label"><span class="more-icon" aria-hidden="true">🎯</span>الميزانية</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="goals"><span class="more-label"><span class="more-icon" aria-hidden="true">🏆</span>الأهداف الادخارية</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="receivables"><span class="more-label"><span class="more-icon" aria-hidden="true">⇣</span>ديون لي (مستحقاتي)</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="debts"><span class="more-label"><span class="more-icon" aria-hidden="true">🧾</span>ديون عليّ والأقساط</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="incomeLedger"><span class="more-label"><span class="more-icon" aria-hidden="true">💰</span>سجل الدخل والراتب المتكرر</span><span class="more-arrow" aria-hidden="true">‹</span></button></div></div><div class="more-group"><h3>أعمالي وممتلكاتي</h3><div class="card more-list"><button class="settingsitem more-item" data-go="assets"><span class="more-label"><span class="more-icon" aria-hidden="true">🚘</span>المشاريع والأصول</span><span class="more-arrow" aria-hidden="true">‹</span></button><button class="settingsitem more-item" data-go="receipts"><span class="more-label"><span class="more-icon" aria-hidden="true">🗂️</span>أرشيف الفواتير</span><span class="more-arrow" aria-hidden="true">‹</span></button></div></div><div class="more-group"><h3>التطبيق</h3><div class="card more-list"><button class="settingsitem more-item" data-go="settings"><span class="more-label"><span class="more-icon" aria-hidden="true">⚙️</span>الإعدادات</span><span class="more-arrow" aria-hidden="true">‹</span></button></div></div></section>
+<section class="page" id="p-settings"><div class="screenhead"><h2>الإعدادات</h2></div><p class="v12-version">مصاريفي 2.0 · الإصدار 37 · 23 ديسمبر 2026</p><details class="notice" style="margin-bottom:12px"><summary>ما الجديد في الإصدار 37؟</summary><p>أمان أوضح وتسميات أبسط: الخيارات الخطرة صارت في قسم مستقل أسفل الإعدادات وتحتاج كتابة كلمة تأكيد، والنسخ الاحتياطي بلغة أبسط، و«ديون لي» و«ديون عليّ» بدل التسميات الغامضة.</p><p>وصقل للإدخال والتقارير: زر حفظ واحد، تأكيد بعد الحفظ مع تراجع فوري، عملة وألوان ثابتة في التقارير، وحالات فارغة توجّهك للبدء. تغيير في العرض والمسارات فقط، دون أي تغيير في بياناتك أو أرصدتك.</p><p><b>في الإصدار 36:</b> دمج التصنيفات المكررة في تصنيفات موحدة، وانتقلت عملياتك وميزانياتك تلقائيًا دون تغيير المبالغ أو التواريخ.</p><p><b>في الإصدار 35:</b> شريط سفلي أبسط مع زر «إضافة» في المنتصف وقسم «المزيد».</p><p><b>في الإصدار 34:</b> توحيد الأرقام الغربية (123) وإصلاح اتجاه المبالغ والنسب والتواريخ.</p><p>رقم الإصدار أعلاه يخص النسخة المفتوحة على جهازك.</p></details><div class="notice" style="margin-bottom:12px">اختر أحد الإعدادات التالية. كل خيار يفتح شاشة أو نافذة يمكن استخدامها مباشرة.</div><div class="card settingslist"><button class="settingsitem" id="manageCategories">التصنيفات الرئيسية والفرعية <span>‹</span></button><button class="settingsitem" id="merchantLogosSettingsV17" type="button">🏷️ شعارات المتاجر والجهات <span>‹</span></button>
 <button class="settingsitem" id="themeColors">لون التطبيق <span>‹</span></button><button class="settingsitem" id="paydaySettings" type="button">موعد الراتب ودورة الميزانية <span id="paydaySettingSummary">يوم 27 · تعديل</span></button>
 <button class="settingsitem" id="smartPasteSettingsOpen" type="button">📋 لصق الرسائل البنكية الذكي <span>‹</span></button><button class="settingsitem" id="shortcutHelpV16" type="button">📩 ربط رسائل البنك باختصارات الآيفون <span>‹</span></button>
-<button class="settingsitem" data-go="backup">النسخ الاحتياطي اليدوي <span>‹</span></button><button class="settingsitem" id="financeSyncSettingsV19" type="button">☁ المزامنة المالية بين الأجهزة <span>‹</span></button><div id="syncConnectionSummaryV20" class="sync-summary-v20" role="status" aria-live="polite">جارٍ فحص حالة المزامنة...</div></div><div class="notice">البيانات محفوظة في هذا المتصفح. أنشئ نسخة JSON في Google Drive أو iCloud Drive يدويًا بانتظام. يمكن تفعيل المزامنة المالية المشفرة من الإعدادات؛ تعمل أثناء فتح التطبيق وبعد تسجيل الدخول.</div></section>
+<button class="settingsitem" data-go="backup">النسخ الاحتياطي <span>‹</span></button><button class="settingsitem" id="financeSyncSettingsV19" type="button">☁ المزامنة المالية بين الأجهزة <span>‹</span></button><div id="syncConnectionSummaryV20" class="sync-summary-v20" role="status" aria-live="polite">جارٍ فحص حالة المزامنة...</div></div><div class="notice">البيانات محفوظة في هذا المتصفح. أنشئ نسخة JSON في Google Drive أو iCloud Drive يدويًا بانتظام. يمكن تفعيل المزامنة المالية المشفرة من الإعدادات؛ تعمل أثناء فتح التطبيق وبعد تسجيل الدخول.</div><div class="danger-zone" aria-labelledby="dangerZoneTitle"><h3 id="dangerZoneTitle">⚠ منطقة خطرة</h3><p>خيارات لا يمكن التراجع عنها إلا من نسخة احتياطية. احفظ نسخة أولًا، وستحتاج كتابة كلمة تأكيد قبل التنفيذ.</p><button type="button" class="btn danger danger-action" id="clearSavingsHistory" hidden>حذف كامل سجل الادخار</button><button type="button" class="btn danger danger-action" data-go="backup">استعادة نسخة (تستبدل بياناتك الحالية)</button></div></section>
 <section class="page" id="p-receipts"><div class="screenhead"><h2>أرشيف الفواتير</h2></div>
 <div class="notice">تُحفظ المرفقات محليًا في المتصفح. احفظ نسخة احتياطية شاملة على Drive أو iCloud لحماية الصور والملفات.</div>
 <div class="card" style="margin-top:12px"><div class="field"><label for="receiptSearch">البحث عن متجر أو تصنيف أو عملية</label><input id="receiptSearch" type="search" placeholder="بحث في الفواتير"></div><div id="receiptArchive"><div class="empty">لم تُرفق فواتير بعد.</div></div></div></section>
@@ -468,7 +542,7 @@ body.entry-v13-open{overflow:hidden}
 <strong style="display:block;margin-bottom:6px;color:#1c632e">إدارة البيانات السابقة</strong>
 <p style="font-size:13px;line-height:1.8">يحافظ مصاريفي على بيانات هذا الإصدار. ويمكنك نقل بيانات الإصدار السابق يدويًا دون حذف الأصل، أو استعادة نسخة JSON من iCloud أو Google Drive. احفظ نسخة احتياطية قبل أي استرجاع.</p>
 <button type="button" class="btn secondary" id="copyOldDataToReview">استيراد بيانات الإصدار السابق</button>
-</div><div class="card"><p>تصدير نسخة كاملة إلى السحابة يدويًا أو استرجاع نسخة محفوظة. ستتضمن النسخة الجديدة صور الفواتير وملفات PDF وتواريخ الضمان.</p><div class="actions"><button class="btn" id="shareBackup">☁ مشاركة النسخة</button><button class="btn secondary" id="downloadBackup">تنزيل JSON</button><button class="btn outline" id="exportCsv">تصدير CSV</button></div><div class="field" style="margin-top:16px"><label>استعادة نسخة JSON من الملفات / Drive / iCloud</label><input id="restoreFile" type="file" accept=".json,application/json"></div><p class="footnote">استرجاع النسخة يستبدل جميع البيانات الحالية بعد التأكيد. احفظ نسخة احتياطية قبل الاسترجاع.</p></div></section>
+</div><div class="card"><h3 class="backup-title">حفظ نسخة احتياطية</h3><p class="backup-help">نسخة كاملة من بياناتك وفواتيرك في ملف واحد؛ احفظها في iCloud Drive أو Google Drive.</p><div class="actions"><button class="btn" id="shareBackup">حفظ نسخة احتياطية</button><button class="btn secondary" id="downloadBackup">تنزيل النسخة كملف</button><button class="btn outline" id="exportCsv">تصدير العمليات CSV</button></div><h3 class="backup-title" style="margin-top:20px">استعادة نسخة</h3><p class="backup-help">اختر ملف نسخة محفوظة لاستبدال بياناتك الحالية بها بعد التأكيد؛ احفظ نسخة من الحالية أولًا.</p><div class="field" style="margin-top:10px"><label class="file-pick" for="restoreFile"><span class="file-pick-btn">اختيار ملف النسخة</span><span class="file-pick-name" id="restoreFileName">لم يُختر ملف بعد</span></label><input id="restoreFile" class="file-pick-input" type="file" accept=".json,application/json" aria-label="اختيار ملف نسخة احتياطية للاستعادة"></div></div></section>
 </main></div>
 <nav class="bottom" aria-label="التنقل"><button class="active" data-go="home"><span>⌂</span>الرئيسية</button><button data-go="transactions"><span>⇄</span>المعاملات</button><button type="button" class="bottom-add" data-open-entry="expense" aria-label="إضافة دخل أو مصروف"><span class="bottom-add-icon" aria-hidden="true">＋</span>إضافة</button><button data-go="savings"><span>▣</span>الادخار</button><button data-go="more"><span>☰</span>المزيد</button></nav>
 <div id="quickEntry" class="entrybar" aria-label="الإدخال السريع"><div class="first"><button type="button" class="quick-close" id="entryClose" aria-label="إغلاق الإدخال السريع">×</button><button class="toggle active" id="quickExpense">− مصروف</button><button class="toggle" id="quickIncome">＋ دخل</button><button type="button" class="category-trigger" id="categoryPickerBtn">اختر التصنيف ▾</button><select id="quickCategory" aria-label="التصنيف" class="sr-hidden-select"></select><button class="toggle" id="quickNewCategory" aria-label="إضافة تصنيف">＋</button><button type="button" class="toggle" id="smartPasteEntryOpen" aria-label="لصق رسالة بنكية">📋 لصق</button></div><div class="second"><input id="quickAmount" inputmode="decimal" type="number" step="0.01" min="0.01" placeholder="المبلغ" aria-label="المبلغ"><input id="quickNote" placeholder="وصف العملية" aria-label="وصف العملية"><button class="btn" id="quickSave" aria-label="حفظ العملية">✓</button></div></div>
@@ -504,7 +578,6 @@ body.entry-v13-open{overflow:hidden}
           </label>
         </div>
       </div>
-      <button type="button" class="entry-v13-save" id="entryCardSave" style="margin-top:12px">حفظ العملية</button>
      </div>
     <div class="entry-v13-pad" id="entryPadV13" role="group" aria-label="لوحة الأرقام">
       <button type="button" data-key="C" class="entry-v13-op" aria-label="مسح المبلغ">C</button>
@@ -518,6 +591,7 @@ body.entry-v13-open{overflow:hidden}
     </div>
   </div>
 </dialog>
+<div id="savedToast" class="saved-toast" role="status" aria-live="polite" hidden><span id="savedToastText">حُفظت العملية</span><button type="button" id="savedToastUndo">تراجع</button><button type="button" id="savedToastClose" aria-label="إغلاق التأكيد">×</button></div>
 <dialog class="dialog" id="modal"><div class="dialoghead"><h3 id="modalTitle"></h3><button id="modalClose" aria-label="إغلاق">×</button></div><div class="dialogbody" id="modalBody"></div></dialog>
 
 <dialog id="smartPasteDialog" class="smart-paste-dialog" aria-labelledby="smartPasteTitle" dir="rtl">
@@ -567,7 +641,7 @@ body.entry-v13-open{overflow:hidden}
 'use strict';
 const KEY='masareefi_v2_official',types=['income','expense'];
 const defaultCategories={income:['الراتب','العمل الإضافي','الهدايا','استثمار','أخرى'],expense:['الطعام','المنزل','السيارة','شخصي','الصحة','التعليم','التسوق','الترفيه','أقساط وديون','أخرى']};
-const fresh=()=>({transactions:[],goals:[],debts:[],budgets:{},savings:[],receivables:[],incomeAssets:[],savingAccounts:[{id:'bank',name:'حساب بنكي',type:'bank'},{id:'cash',name:'كاش',type:'cash'}],customCategories:{income:[],expense:[]},hiddenCategories:{income:[],expense:[]},categoryTree:null,themeColor:'#66c92e',recurringIncome:[],merchantLogoRulesV17:{},logoInternetEnabledV18:false,paydayDay:27});
+const fresh=()=>({transactions:[],goals:[],debts:[],budgets:{},savings:[],receivables:[],incomeAssets:[],savingAccounts:[{id:'bank',name:'حساب بنكي',type:'bank'},{id:'cash',name:'كاش',type:'cash'}],customCategories:{income:[],expense:[]},hiddenCategories:{income:[],expense:[]},categoryTree:null,themeColor:'#66c92e',recurringIncome:[],merchantLogoRulesV17:{},logoInternetEnabledV18:false,paydayDay:27,onboardingDismissedV37:false});
 /* Release 36 category merge v1 (approved table): legacy duplicate category
    names are renamed to their canonical group/child exactly once. Only category
    name strings change; amounts, dates, notes, attachments, budgets limits
@@ -965,7 +1039,7 @@ function transactionIconV12(category){
  return categoryIconSvg(label.split(' / ').pop()||label);
 }
 function txRows(list){
- if(!list.length)return '<div class="empty">لا توجد عمليات بعد. سجّل أول عملية من شريط الإدخال.</div>';
+ if(!list.length)return '<div class="empty">لا توجد عمليات بعد. اضغط زر «إضافة» في الأسفل أو «إضافة عملية» لتسجيل أول عملية.</div>';
  return list.map(t=>{
   const note=conciseMerchant(t.note)||t.note||t.category||'عملية';
   const label=t.type==='expense'?'مصروف':'دخل';
@@ -974,7 +1048,7 @@ function txRows(list){
     <span class="tx-primary">
       <span class="circle ${t.type==='expense'?'red':''} ${merchant?'merchant-circle-v17':''}" aria-hidden="true">${merchant?merchantLogoBadgeV17(merchant):transactionIconV12(t.category)}</span>
       <span class="rowmain"><b>${safe(note)}</b><small>${safe(t.category)} · ${dateText(t.date)}</small></span>
-      <strong class="value ${t.type==='expense'?'negative':'positive'}">${signedAmt(t.type==='expense'?'−':'+',t.amount)}</strong>
+      <strong class="value ${t.type==='expense'?'negative':'positive'}"><span class="tx-kind">${label}</span> ${signedAmt(t.type==='expense'?'−':'+',t.amount)}</strong>
       <span class="tx-detail-chevron" aria-hidden="true">‹</span>
     </span>
   </button>`;
@@ -982,17 +1056,19 @@ function txRows(list){
 }
 function accountLabel(id){return data.savingAccounts.find(a=>a.id===id)?.name||id}
 function rowEmpty(label){return `<div class="empty">${label}</div>`}
-function render(){const transactions=monthTransactions(),inc=sum(transactions,'income'),exp=sum(transactions,'expense'),net=inc-exp,saved=savingTotal(),owed=owedTotal();txt('payPeriodLabel',paydayCycle.label(month,data.paydayDay));txt('paydaySettingSummary','يوم '+data.paydayDay+' · تعديل');txt('homeOwed',money(owed));txt('headNet',money(net));txt('headSaving',money(saved));txt('sumExpense',amt(exp));txt('sumIncome',amt(inc));txt('sumNet',amt(net));txt('allFunds',money(saved+owed));txt('savingsOwedTotal',money(owed));txt('savingsCombinedTotal',money(saved+owed));txt('receivablesSavingsTotal',money(saved));txt('receivablesCombinedTotal',money(saved+owed));el('homeTransactions').innerHTML=txRows(transactions.slice(0,8));el('allTransactions').innerHTML=txRows((filter==='all'?transactions:transactions.filter(x=>x.type===filter)));txt('savingsTotal',money(saved));txt('owedTotal',money(owed));txt('reportExp',amt(exp));txt('reportInc',amt(inc));txt('reportNet',amt(net));
- el('accountsList').innerHTML=data.savingAccounts.map(a=>`<div class="accountrow"><span class="circle">${a.type==='cash'?'▣':'⌂'}</span><div class="rowmain"><b>${safe(a.name)}</b><small>${a.type==='cash'?'نقدي':'بنكي'}</small></div><strong class="value">${amt(savingAccountTotal(a.id))}</strong><button class="subtlelink" data-action="editAccount" data-id="${safe(a.id)}">⋯</button></div>`).join('');
- el('savingHistory').innerHTML=data.savings.length?data.savings.slice().reverse().slice(0,70).map(x=>`<button type="button" class="txrow saving-edit-row" data-action="editSaving" data-id="${safe(x.id)}" aria-label="تعديل حركة ادخار بمبلغ ${safe(x.amount)} في ${safe(accountLabel(x.account||'bank'))}"><span class="circle">⇄</span><span class="rowmain"><b>${safe(({deposit:'إيداع',withdrawal:'سحب',transfer:'تحويل',collection:'تحصيل دين إلى الادخار'})[x.type]||x.type)}</b><small>${safe(accountLabel(x.account||'bank'))}${x.toAccount?' ← '+safe(accountLabel(x.toAccount)):''} · ${dateText(x.date)}</small><small>${safe(x.note||'')}</small></span><b class="value">${amt(x.amount)}</b><span class="tx-detail-chevron" aria-hidden="true">‹</span></button>`).join(''):rowEmpty('لا توجد حركات ادخار');
- el('receivablesList').innerHTML=data.receivables.length?data.receivables.map(r=>`<div class="listrow"><div class="rowmain"><b>${safe(r.name)}</b><small>تاريخ الدين: ${dateText(r.debtDate||'غير محدد')}</small><small>الأصل ${money(r.amount)} · المتبقي ${money(r.remaining)}</small></div><div class="actions"><button class="btn secondary" data-action="collect" data-id="${safe(r.id)}" ${n(r.remaining)<=0?'disabled':''}>تحصيل ← الادخار</button><button class="btn danger" data-action="deleteReceivable" data-id="${safe(r.id)}">حذف</button></div></div>`).join(''):rowEmpty('ليس لديك مبالغ مستحقة مسجلة');
+function render(){const transactions=monthTransactions(),inc=sum(transactions,'income'),exp=sum(transactions,'expense'),net=inc-exp,saved=savingTotal(),owed=owedTotal();txt('payPeriodLabel',paydayCycle.label(month,data.paydayDay));txt('paydaySettingSummary','يوم '+data.paydayDay+' · تعديل');txt('homeOwed',money(owed));txt('headNet',money(net));txt('headSaving',money(saved));txt('sumExpense',money(exp));txt('sumIncome',money(inc));txt('sumNet',amt(net));txt('allFunds',money(saved+owed));txt('savingsOwedTotal',money(owed));txt('savingsCombinedTotal',money(saved+owed));txt('receivablesSavingsTotal',money(saved));txt('receivablesCombinedTotal',money(saved+owed));el('homeTransactions').innerHTML=txRows(transactions.slice(0,8));el('allTransactions').innerHTML=txRows((filter==='all'?transactions:transactions.filter(x=>x.type===filter)));txt('savingsTotal',money(saved));txt('owedTotal',money(owed));txt('reportExp',money(exp));txt('reportInc',money(inc));txt('reportNet',money(net));
+ el('accountsList').innerHTML=data.savingAccounts.map(a=>`<div class="accountrow"><span class="circle" aria-hidden="true">${a.type==='cash'?'💵':'🏦'}</span><div class="rowmain"><b>${safe(a.name)}</b><small>${a.type==='cash'?'محفظة (كاش بيدك)':'حساب بنكي'}</small></div><strong class="value">${money(savingAccountTotal(a.id))}</strong><button class="subtlelink account-menu" data-action="editAccount" data-id="${safe(a.id)}" aria-label="إدارة حساب ${safe(a.name)}">⋯</button></div>`).join('');
+ el('savingHistory').innerHTML=data.savings.length?data.savings.slice().reverse().slice(0,70).map(x=>`<button type="button" class="txrow saving-edit-row" data-action="editSaving" data-id="${safe(x.id)}" aria-label="تعديل حركة ادخار بمبلغ ${safe(x.amount)} في ${safe(accountLabel(x.account||'bank'))}"><span class="circle">⇄</span><span class="rowmain"><b>${safe(({deposit:'إيداع',withdrawal:'سحب',transfer:'تحويل',collection:'تحصيل دين إلى الادخار'})[x.type]||x.type)}</b><small>${safe(accountLabel(x.account||'bank'))}${x.toAccount?' ← '+safe(accountLabel(x.toAccount)):''} · ${dateText(x.date)}</small><small>${safe(x.note||'')}</small></span><b class="value">${money(x.amount)}</b><span class="tx-detail-chevron" aria-hidden="true">‹</span></button>`).join(''):rowEmpty('لا توجد حركات ادخار');
+ el('receivablesList').innerHTML=data.receivables.length?data.receivables.map(r=>`<div class="listrow"><div class="rowmain"><b>${safe(r.name)}</b><small>تاريخ الدين: ${dateText(r.debtDate||'غير محدد')}</small><small>الأصل ${money(r.amount)} · المتبقي ${money(r.remaining)}</small></div><div class="actions"><button class="btn secondary" data-action="collect" data-id="${safe(r.id)}" ${n(r.remaining)<=0?'disabled':''}>تحصيل ← الادخار</button><button class="btn danger" data-action="deleteReceivable" data-id="${safe(r.id)}">حذف</button></div></div>`).join(''):`<div class="empty guided-empty"><p>لا ديون لي مسجلة بعد. سجّل مبلغًا أقرضته لغيرك لتتابعه حتى يُحصّل.</p><button type="button" class="btn secondary" id="emptyAddReceivable">＋ إضافة دين لي</button></div>`;
  el('goalsList').innerHTML=data.goals.length?data.goals.map(g=>{const pct=n(g.target)?Math.min(100,Math.round(n(g.current)/n(g.target)*100)):0;return `<div class="listrow"><div class="rowmain"><b>${safe(g.name)} · ${pctText(pct)}</b><div class="progress"><span style="width:${pct}%"></span></div><small>${money(g.current)} من ${money(g.target)} · ${safe(g.date||'')}</small><div class="actions"><button class="btn secondary" data-action="addGoalMoney" data-id="${safe(g.id)}">إضافة مبلغ</button><button class="btn danger" data-action="deleteGoal" data-id="${safe(g.id)}">حذف</button></div></div></div>`}).join(''):rowEmpty('أضف هدف الادخار الأول');
- el('debtsList').innerHTML=data.debts.length?data.debts.map(d=>`<div class="listrow"><div class="rowmain"><b>${safe(d.name)}</b><small>المتبقي ${money(d.remaining)} من ${money(d.total)}</small><small>القسط الشهري ${money(d.monthly)} · ${safe(d.due||'')}</small><div class="actions"><button class="btn secondary" data-action="payDebt" data-id="${safe(d.id)}">تسجيل سداد</button><button class="btn danger" data-action="deleteDebt" data-id="${safe(d.id)}">حذف الدين</button></div></div></div>`).join(''):rowEmpty('لا توجد أقساط مسجلة');
+ el('debtsList').innerHTML=data.debts.length?data.debts.map(d=>`<div class="listrow"><div class="rowmain"><b>${safe(d.name)}</b><small>المتبقي ${money(d.remaining)} من ${money(d.total)}</small><small>القسط الشهري ${money(d.monthly)} · ${safe(d.due||'')}</small><div class="actions"><button class="btn secondary" data-action="payDebt" data-id="${safe(d.id)}">تسجيل سداد</button><button class="btn danger" data-action="deleteDebt" data-id="${safe(d.id)}">حذف الدين</button></div></div></div>`).join(''):`<div class="empty guided-empty"><p>لا ديون عليّ أو أقساط مسجلة بعد. سجّل التزامًا تدفعه لغيرك لتتابعه حتى ينتهي.</p><button type="button" class="btn secondary" id="emptyAddDebt">＋ إضافة دين عليّ</button></div>`;
  refreshSelect(el('budgetCategory'),catOptions('expense'));el('budgetList').innerHTML=[...new Set([...Object.keys(data.budgets),...transactions.filter(t=>t.type==='expense').map(t=>t.category)])].map(c=>{const paid=sum(transactions.filter(t=>t.category===c&&t.type==='expense')),limit=n(data.budgets[c]),pct=limit?Math.min(100,paid/limit*100):0;return `<div class="listrow"><div class="rowmain"><b>${safe(c)}</b><small>${money(paid)} / ${limit?money(limit):'لا يوجد حد'}</small><div class="progress"><span style="width:${pct}%"></span></div></div><button class="subtlelink" data-action="deleteBudget" data-id="${safe(c)}">حذف</button></div>`}).join('')||rowEmpty('لم تُحدد ميزانيات بعد');
  const catSums={};transactions.filter(t=>t.type==='expense').forEach(t=>catSums[t.category]=(catSums[t.category]||0)+n(t.amount));const max=Math.max(1,...Object.values(catSums));el('reportCats').innerHTML=Object.entries(catSums).sort((a,b)=>b[1]-a[1]).map(([cat,v])=>`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between"><b>${safe(cat)}</b><span>${money(v)}</span></div><div class="progress"><span style="width:${Math.round(v/max*100)}%"></span></div></div>`).join('')||rowEmpty('لا توجد مصروفات لهذا الشهر');
  renderExtra(transactions,inc,exp,net);
  renderIncomeAssets();
  window.masareefiProjects?.render();
+ const dangerBtn=el('clearSavingsHistory');if(dangerBtn)dangerBtn.hidden=!data.savings.length;
+ renderOnboarding();
  renderReferenceDashboard(transactions);
 }
 // Read-only home summaries reuse the selected salary cycle and saved goals.
@@ -1004,7 +1080,7 @@ function renderReferenceDashboard(transactions){
  }
  const sorted=[...totals].sort((a,b)=>b[1]-a[1]),total=sorted.reduce((v,x)=>v+x[1],0);
  const groups=sorted.slice(0,3);if(sorted.length>3)groups.push(['أخرى',sorted.slice(3).reduce((v,x)=>v+x[1],0)]);
- const colors=[0,1,2,3].map(i=>`color-mix(in srgb,var(--accent) ${100-i*19}%,white)`);
+ const colors=expenseColors;
  let start=0;const stops=groups.map(([name,value],i)=>{const end=start+value/total*100;const stop=`${colors[i]} ${start}% ${end}%`;start=end;return stop});
  el('homeOverview').innerHTML=total?`<div class="reference-chart"><div class="reference-donut" role="img" aria-label="توزيع مصروفات الدورة: ${safe(money(total))}" style="background:conic-gradient(${stops.join(',')})"><span>المصروفات<br><b>${safe(money(total))}</b></span></div><ul>${groups.map(([name,value],i)=>`<li><i style="background:${colors[i]}"></i><span>${safe(name)}</span><b>${pctText(Math.round(value/total*100))}</b></li>`).join('')}</ul></div>`:'<div class="empty">ستظهر هنا نسب مصروفاتك بعد إضافة أول عملية في هذه الدورة.</div>';
  el('homeGoals').innerHTML=data.goals.length?data.goals.slice(0,2).map(g=>{
@@ -1019,7 +1095,54 @@ function formAction(title,fields,cb){openModal(title,`<form id="activeForm">${fi
 function requireAmount(x){return Number.isFinite(Number(x))&&Number(x)>0&&Number(x)<=99999999999}
 function addTx(){const amount=n(el('quickAmount').value),note=el('quickNote').value.trim();if(!requireAmount(amount)){alert('أدخل مبلغًا صحيحًا');return}const category=el('quickCategory').value;
  if(!category){alert('اختر تصنيفًا قبل الحفظ');return}
- data.transactions.unshift({id:id(),type:quickType,amount,category,categoryParent:category.split(' / ')[0],date:today(),note:conciseMerchant(note)||note,method:'cash'});el('quickAmount').value='';el('quickNote').value='';persist();el('quickEntry').dataset.expanded='no';el('quickEntry').classList.remove('show');el('entryLauncher').setAttribute('aria-expanded','false')}
+ const tx={id:id(),type:quickType,amount,category,categoryParent:category.split(' / ')[0],date:today(),note:conciseMerchant(note)||note,method:'cash'};data.transactions.unshift(tx);el('quickAmount').value='';el('quickNote').value='';persist();showSavedToast(tx);el('quickEntry').dataset.expanded='no';el('quickEntry').classList.remove('show');el('entryLauncher').setAttribute('aria-expanded','false')}
+
+/* Release 37: saved confirmation with safe undo. Undo removes only the exact
+   transaction that was just added, verified by id and an unchanged snapshot;
+   if it was edited meanwhile, nothing is deleted silently. */
+function undoSavedTxPlan(transactions,txId,snapshotJson){
+ const tx=transactions.find(t=>String(t.id)===String(txId));
+ if(!tx)return {ok:false,reason:'missing'};
+ if(JSON.stringify(tx)!==snapshotJson)return {ok:false,reason:'changed'};
+ return {ok:true,transactions:transactions.filter(t=>String(t.id)!==String(txId))};
+}
+let savedToastTimer=null;
+function showSavedToast(tx){
+ const toast=el('savedToast');if(!toast||!tx)return;
+ const snapshot=JSON.stringify(tx);
+ txt('savedToastText','حُفظت العملية ✓');
+ el('savedToastUndo').hidden=false;
+ toast.hidden=false;
+ clearTimeout(savedToastTimer);
+ savedToastTimer=setTimeout(()=>{toast.hidden=true},7000);
+ el('savedToastClose').onclick=()=>{toast.hidden=true;clearTimeout(savedToastTimer)};
+ el('savedToastUndo').onclick=()=>{
+  const plan=undoSavedTxPlan(data.transactions,tx.id,snapshot);
+  if(!plan.ok){txt('savedToastText','تعذّر التراجع؛ العملية تغيّرت أو حُذفت.');el('savedToastUndo').hidden=true;return}
+  data.transactions=plan.transactions;persist();
+  txt('savedToastText','تم التراجع عن العملية.');el('savedToastUndo').hidden=true;
+  clearTimeout(savedToastTimer);savedToastTimer=setTimeout(()=>{toast.hidden=true},3500);
+ };
+}
+/* Release 37: first-run card. Shows only with no financial data at all and
+   until dismissed; dismissal is saved in the data object (no key change). */
+function onboardingVisible(state){
+ if(state.onboardingDismissedV37)return false;
+ return !state.transactions.length&&!state.savings.length&&!state.receivables.length&&!state.debts.length&&!state.goals.length;
+}
+function renderOnboarding(){
+ const box=el('onboardingCard');if(!box)return;
+ if(!onboardingVisible(data)){box.innerHTML='';return}
+ box.innerHTML=`<section class="card onboarding" aria-labelledby="onboardingTitle">
+  <div class="onboarding-head"><h2 id="onboardingTitle">ابدأ في 3 خطوات</h2><button type="button" class="onboarding-close" id="onboardingDismiss" aria-label="إغلاق بطاقة البداية">×</button></div>
+  <ol class="onboarding-steps">
+   <li><button type="button" class="btn secondary" id="onboardingPayday">1 · ضبط دورة الراتب</button></li>
+   <li><button type="button" class="btn secondary" data-open-entry="income">2 · إضافة الدخل</button></li>
+   <li><button type="button" class="btn secondary" data-open-entry="expense">3 · إضافة أول مصروف</button></li>
+  </ol></section>`;
+ el('onboardingDismiss').onclick=()=>{data.onboardingDismissedV37=true;persist()};
+ el('onboardingPayday').onclick=()=>paydaySettings();
+}
 function changeMonth(delta){const [year,m]=month.split('-').map(Number),d=new Date(year,m-1+delta,1);month=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');el('month').value=month;render()}
 function manageAccounts(action,which){const a=data.savingAccounts.find(x=>x.id===which);if(action==='create'){formAction('حساب ادخار جديد',input('اسم الحساب')+`<div class="field"><label>النوع</label><select name="النوع"><option value="bank">بنكي</option><option value="cash">نقدي</option></select></div>`,f=>{const name=f['اسم الحساب'].trim();if(data.savingAccounts.some(v=>v.name===name)){alert('هذا الاسم مستخدم');return false}data.savingAccounts.push({id:id(),name,type:f['النوع']})})}else if(a){openModal('إدارة '+safe(a.name),`<div class="actions"><button class="btn secondary" id="renameAcc">تعديل الاسم</button><button class="btn secondary" id="balanceAcc">تعديل الرصيد</button><button class="btn danger" id="removeAcc">حذف حساب فارغ</button></div>`);el('renameAcc').onclick=()=>{const value=prompt('الاسم الجديد',a.name);if(value===null)return;const name=value.trim();if(!name||data.savingAccounts.some(x=>x.id!==which&&x.name===name)){alert('اسم غير صالح أو مكرر');return}a.name=name;closeModal();persist()};el('balanceAcc').onclick=()=>{const old=savingAccountTotal(which);const val=prompt('الرصيد الصحيح بالريال',String(old));if(val===null)return;const cleaned=val.trim().replace(/[٬,]/g,'').replace('٫','.');if(!/^\d+(\.\d{1,2})?$/.test(cleaned)){alert('أدخل مبلغًا صحيحًا بخانتين عشريتين');return}const desired=Number(cleaned),diff=Math.round((desired-old)*100)/100;if(!diff){closeModal();return}if(!confirm('تأكيد تسوية الرصيد؟ لن يؤثر التعديل في الدخل أو المصروفات الشهرية.'))return;data.savings.push({id:id(),type:diff>0?'deposit':'withdrawal',account:which,amount:Math.abs(diff),date:today(),note:'تسوية رصيد يدويّة',adjustment:true});closeModal();persist()};el('removeAcc').onclick=()=>{if(data.savingAccounts.length===1||data.savings.some(x=>x.account===which||x.toAccount===which)||savingAccountTotal(which)!==0){alert('لا يمكن حذف حساب مرتبط بحركات أو رصيد');return}if(confirm('حذف الحساب؟')){data.savingAccounts=data.savingAccounts.filter(x=>x.id!==which);closeModal();persist()}}}}
 // Explicitly remove savings movements only; other financial records remain intact.
@@ -1035,12 +1158,15 @@ function clearSavingsHistory(){
  <p class="footnote">إذا كانت المزامنة مفعلة فقد ينتقل الحذف إلى الأجهزة الأخرى عند المزامنة. يُنصح بحفظ نسخة احتياطية قبل الحذف.</p>
  <button type="button" class="btn secondary" id="clearSavingsBackup">تنزيل نسخة احتياطية (اختياري)</button>
  <p id="clearSavingsBackupStatus" role="status"></p>
- <p class="negative" role="alert" id="clearSavingsError"></p><div class="actions"><button type="button" class="btn danger" id="clearSavingsExecute">حذف ${count} حركة نهائيًا</button><button type="button" class="btn secondary" id="clearSavingsCancel">إلغاء</button></div>`);
+ <div class="field"><label for="clearSavingsConfirmWord">للتأكيد اكتب كلمة «حذف»</label><input id="clearSavingsConfirmWord" type="text" autocomplete="off" placeholder="حذف"></div>
+ <p class="negative" role="alert" id="clearSavingsError"></p><div class="actions"><button type="button" class="btn danger" id="clearSavingsExecute" disabled>حذف ${count} حركة نهائيًا</button><button type="button" class="btn secondary" id="clearSavingsCancel">إلغاء</button></div>`);
+ el('clearSavingsConfirmWord').oninput=e=>{el('clearSavingsExecute').disabled=e.target.value.trim()!=='حذف'};
  el('clearSavingsBackup').onclick=()=>{
   try{download(original,'masareefi-before-clear-savings-'+today()+'.json','application/json');el('clearSavingsBackupStatus').textContent='بدأ تنزيل النسخة الاحتياطية. احفظ الملف قبل الحذف.'}catch(e){el('clearSavingsError').textContent='تعذر بدء التنزيل. يمكنك إلغاء العملية والمحاولة لاحقًا.'}
  };
  el('clearSavingsCancel').onclick=closeModal;
  el('clearSavingsExecute').onclick=()=>{
+  if(el('clearSavingsConfirmWord').value.trim()!=='حذف'){el('clearSavingsError').textContent='اكتب كلمة «حذف» للتأكيد قبل التنفيذ.';return}
   if(JSON.stringify(data)!==original){el('clearSavingsError').textContent='تغيرت البيانات منذ فتح النافذة. أغلقها وأعد فتحها لمراجعة السجل الحالي قبل الحذف.';return}
   if(!confirm('تأكيد حذف جميع حركات الادخار ('+count+' حركة) وتصفير أرصدة الادخار؟ لا يمكن التراجع إلا باستعادة نسخة احتياطية.'))return;
   const next=clearedSavingsSnapshot(data);
@@ -1586,8 +1712,8 @@ async function shareBackup(){const content=backupJSON(),file=new File([content],
 function exportCSV(){const rows=[['التاريخ','النوع','التصنيف','الوصف','المبلغ','طريقة الدفع'],...data.transactions.map(t=>[t.date,t.type==='income'?'دخل':'مصروف',t.category,t.note,t.amount,t.method])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(csv,'masareefi-transactions.csv','text/csv;charset=utf-8')}
 function formNew(kind){if(kind==='receivable'){
  const accountOptions=data.savingAccounts.map(a=>`<option value="${safe(a.id)}">${safe(a.name)}</option>`).join('');
- formAction('مبلغ مستحق لي',
-  `<p class="notice">سجّل أصل الدين. فقط المبلغ الذي استلمته فعلاً يُضاف إلى حساب الادخار الذي تختاره؛ أما الباقي فيظهر ضمن «مستحقاتي».</p>`+
+ formAction('دين لي جديد',
+  `<p class="notice">سجّل أصل الدين. فقط المبلغ الذي استلمته فعلاً يُضاف إلى حساب الادخار الذي تختاره؛ أما الباقي فيظهر ضمن «ديون لي».</p>`+
   input('الاسم')+input('المبلغ','number')+input('تاريخ الدين','date',today())+
   `<div class="field"><label>المبلغ الذي استلمته الآن (اختياري)</label><input name="المحصل الآن" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>`+
   `<div class="field"><label>إيداع المبلغ المحصّل في حساب الادخار</label><select name="حساب الادخار">${accountOptions}</select></div>`+
@@ -1601,7 +1727,7 @@ function formNew(kind){if(kind==='receivable'){
    if(received>0)data.savings.push({id:id(),type:'collection',account,amount:received,date:today(),note:'تحصيل عند تسجيل دين: '+f['الاسم'],receivableId:key});
   });
  }
- if(kind==='goal')formAction('هدف ادخار',input('الاسم')+input('المستهدف','number')+input('المدخر حاليًا','number','0',false)+input('التاريخ','date','',false),f=>{if(!requireAmount(f['المستهدف']))return false;data.goals.push({id:Date.now(),name:f['الاسم'],target:Number(f['المستهدف']),current:n(f['المدخر حاليًا']),date:f['التاريخ']})});if(kind==='debt')formAction('إضافة التزام',input('الاسم')+input('الإجمالي','number')+input('المتبقي','number')+input('القسط الشهري','number')+input('تاريخ الاستحقاق','date','',false),f=>{if(!requireAmount(f['الإجمالي'])||!requireAmount(f['المتبقي'])||Number(f['المتبقي'])>Number(f['الإجمالي'])){alert('تحقق من المبالغ');return false}data.debts.push({id:Date.now(),name:f['الاسم'],total:Number(f['الإجمالي']),remaining:Number(f['المتبقي']),monthly:n(f['القسط الشهري']),due:f['تاريخ الاستحقاق']})})}
+ if(kind==='goal')formAction('هدف ادخار',input('الاسم')+input('المستهدف','number')+input('المدخر حاليًا','number','0',false)+input('التاريخ','date','',false),f=>{if(!requireAmount(f['المستهدف']))return false;data.goals.push({id:Date.now(),name:f['الاسم'],target:Number(f['المستهدف']),current:n(f['المدخر حاليًا']),date:f['التاريخ']})});if(kind==='debt')formAction('دين عليّ جديد',input('الاسم')+input('الإجمالي','number')+input('المتبقي','number')+input('القسط الشهري','number')+input('تاريخ الاستحقاق','date','',false),f=>{if(!requireAmount(f['الإجمالي'])||!requireAmount(f['المتبقي'])||Number(f['المتبقي'])>Number(f['الإجمالي'])){alert('تحقق من المبالغ');return false}data.debts.push({id:Date.now(),name:f['الاسم'],total:Number(f['الإجمالي']),remaining:Number(f['المتبقي']),monthly:n(f['القسط الشهري']),due:f['تاريخ الاستحقاق']})})}
 
 function recurringCheck(){
  if(!Array.isArray(data.recurringIncome))data.recurringIncome=[];
@@ -1660,7 +1786,7 @@ function reportUpdate(transactions,inc,exp,net){
   });
   donut.style.background='conic-gradient('+segments.join(',')+')';
  } else donut.style.background='#e2e6e1';
- donut.innerHTML=`<div class="report-donut-center"><span>${amt(exp)}<br><small>المصروفات</small></span></div>`;
+ donut.innerHTML=`<div class="report-donut-center"><span>${money(exp)}<br><small>المصروفات</small></span></div>`;
  legend.innerHTML=sorted.map(([name,value],i)=>`<span><i style="background:${expenseColors[i%expenseColors.length]}"></i>${safe(name)} ${pctText(Math.round(value/exp*100))}</span>`).join('')||'لا توجد مصروفات للشهر';
  top.innerHTML=sorted.map(([name,value],i)=>`<div class="report-table-row"><b>${safe(name)}</b><span>${money(value)}</span><span>${pctText(Math.round(value/exp*100))}</span></div>`).join('')||'<div class="empty">لا توجد مصروفات بعد</div>';
  const months=[];
@@ -1672,11 +1798,11 @@ function reportUpdate(transactions,inc,exp,net){
   months.push({key,range:paydayCycle.label(key,data.paydayDay).replace('دورة الراتب: ',''),month:d.toLocaleDateString(DISPLAY_LOCALE,{month:'short'}),income,expense})
  }
  const maximum=Math.max(1,...months.flatMap(x=>[x.income,x.expense]));
- el('reportMonthly').innerHTML=months.map(x=>`<div class="monthcol"><div class="monthbars">
- <i style="height:${Math.max(2,x.income/maximum*105)}px;background:var(--green)"></i>
- <i style="height:${Math.max(2,x.expense/maximum*105)}px;background:#d96760"></i>
+ el('reportMonthly').innerHTML='<div class="monthly-legend"><span><i class="legend-income"></i>الدخل (+)</span><span><i class="legend-expense"></i>المصروفات (−)</span><span>القيم بالريال (ر.س)</span></div>'+months.map(x=>`<div class="monthcol"><div class="monthvalues"><span class="positive">+${amt(x.income)}</span><span class="negative">−${amt(x.expense)}</span></div><div class="monthbars">
+ <i style="height:${Math.max(2,x.income/maximum*105)}px;background:var(--income-color)"></i>
+ <i style="height:${Math.max(2,x.expense/maximum*105)}px;background:var(--expense-color)"></i>
  </div><small>${safe(x.month)}</small></div>`).join('');
- el('reportMonthsTable').innerHTML=months.slice().reverse().map(x=>`<div class="report-table-row"><b>${safe(x.range)}</b><span style="color:var(--green-dark)">+${amt(x.income)}</span><span style="color:#b64f46">−${amt(x.expense)}</span></div>`).join('');
+ el('reportMonthsTable').innerHTML=months.slice().reverse().map(x=>`<div class="report-table-row"><b>${safe(x.range)}</b><span class="positive">دخل ${signedMoney('+',x.income)}</span><span class="negative">مصروف ${signedMoney('−',x.expense)}</span></div>`).join('');
 }
 function paydaySettings(){
  const options=Array.from({length:31},(_,i)=>{const day=i+1;return '<option value="'+day+'" '+(day===data.paydayDay?'selected':'')+'>'+day+'</option>'}).join('');
@@ -1899,7 +2025,7 @@ function initExtra(){
  });
 }
 document.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){goto(go.dataset.go);return}const action=e.target.closest('[data-action]');if(action){act(action.dataset.action,action.dataset.id);return}const filterEl=e.target.closest('[data-filter]');if(filterEl){filter=filterEl.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===filterEl));render();return}const open=e.target.closest('[data-open-entry]');if(open){goto('home');setQuickType(open.dataset.openEntry);el('quickEntry').dataset.expanded='yes';el('quickEntry').classList.add('show');el('entryLauncher').setAttribute('aria-expanded','true');el('quickAmount').focus()}});
-el('monthPrev').onclick=()=>changeMonth(-1);el('monthNext').onclick=()=>changeMonth(1);el('month').onchange=e=>{month=e.target.value||today().slice(0,7);render()};el('quickExpense').onclick=()=>setQuickType('expense');el('quickIncome').onclick=()=>setQuickType('income');el('quickNewCategory').onclick=manageCategories;el('quickSave').onclick=addTx;el('quickNote').onkeydown=e=>{if(e.key==='Enter')addTx()};el('addAccountBtn').onclick=()=>manageAccounts('create');el('clearSavingsHistory').onclick=clearSavingsHistory;el('depositBtn').onclick=()=>savingAction('deposit');el('withdrawBtn').onclick=()=>savingAction('withdrawal');el('transferBtn').onclick=()=>savingAction('transfer');el('addReceivableBtn').onclick=()=>formNew('receivable');el('addGoalBtn').onclick=()=>formNew('goal');el('addDebtBtn').onclick=()=>formNew('debt');el('manageCategories').onclick=manageCategories;
+el('monthPrev').onclick=()=>changeMonth(-1);el('monthNext').onclick=()=>changeMonth(1);el('month').onchange=e=>{month=e.target.value||today().slice(0,7);render()};el('quickExpense').onclick=()=>setQuickType('expense');el('quickIncome').onclick=()=>setQuickType('income');el('quickNewCategory').onclick=manageCategories;el('quickSave').onclick=addTx;el('quickNote').onkeydown=e=>{if(e.key==='Enter')addTx()};el('addAccountBtn').onclick=()=>manageAccounts('create');el('clearSavingsHistory').onclick=clearSavingsHistory;el('depositBtn').onclick=()=>savingAction('deposit');el('withdrawBtn').onclick=()=>savingAction('withdrawal');el('transferBtn').onclick=()=>savingAction('transfer');el('addReceivableBtn').onclick=()=>formNew('receivable');document.addEventListener('click',e=>{if(e.target.closest('#emptyAddReceivable'))formNew('receivable');if(e.target.closest('#emptyAddDebt'))formNew('debt')});el('addGoalBtn').onclick=()=>formNew('goal');el('addDebtBtn').onclick=()=>formNew('debt');el('manageCategories').onclick=manageCategories;
 el('merchantLogosSettingsV17').onclick=manageMerchantLogosV17;el('modalClose').onclick=closeModal;el('modal').addEventListener('click',e=>{if(e.target===el('modal'))closeModal()});el('setBudget').onclick=()=>{const amount=Number(el('budgetAmount').value);if(!requireAmount(amount)){alert('أدخل حدًا صحيحًا');return}data.budgets[el('budgetCategory').value]=amount;el('budgetAmount').value='';persist()};el('downloadBackup').onclick=()=>download(backupJSON(),backupName(),'application/json');el('shareBackup').onclick=shareBackup;el('exportCsv').onclick=exportCSV;el('restoreFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const raw=JSON.parse(await f.text());if(!raw||typeof raw!=='object'||!Array.isArray(raw.transactions))throw Error('invalid');if(confirm('استرجاع الملف سيستبدل جميع بياناتك الحالية. هل تريد المتابعة؟')){window.masareefiSyncV19?.onBulkRestore?.();data=hydrate(raw);persist();setQuickType('expense');applyTheme();alert('تمت الاستعادة')}}catch(err){alert('تعذر فتح نسخة مصاريفي. تأكد من اختيار ملف JSON صحيح.')}e.target.value=''};
 el('addIncomeAsset').onclick=createIncomeAsset;
 document.addEventListener('click',e=>{const entry=e.target.closest('[data-asset-entry]');if(entry){assetEntryAction(entry.dataset.source,entry.dataset.assetEntry,entry.dataset.id);return}const button=e.target.closest('[data-asset-action]');if(!button)return;const asset=data.incomeAssets.find(x=>String(x.id)===button.dataset.id);if(!asset)return;const action=button.dataset.assetAction;if(action==='income'||action==='expense')assetTransactionDialog(asset,action);else if(action==='edit'){editIncomeAsset(asset.id)}else if(action==='delete'){deleteIncomeAsset(asset.id)}else if(action==='toggle'){asset.active=asset.active===false;persist()}});
@@ -2118,7 +2244,7 @@ async function showArchive(){
  try{
   const files=await allFiles();
   const filtered=files.map(x=>({...x,tx:validTx(x.txId)})).filter(x=>x.tx&&[x.name,x.tx.note,x.tx.category,x.tx.date,x.warranty].join(' ').toLocaleLowerCase('ar').includes(search));
-  container.innerHTML=filtered.length?'<div class="receipt-list">'+filtered.map(x=>`<div class="receipt-row"><div><b>${esc(x.tx.note||x.tx.category)}</b><small>${esc(x.name)}</small><small>${dateText(x.tx.date)} · ${esc(money(x.tx.amount))}</small><small class="${x.warranty&&new Date(x.warranty)<new Date()?'receipt-expired':'receipt-warranty'}">${esc(warrantyText(x.warranty))}</small></div><div class="receipt-actions"><button class="btn secondary" data-file-view="${esc(x.id)}">عرض</button><button class="btn outline" data-file-warranty="${esc(x.id)}">تعديل الضمان</button><button class="btn danger" data-file-remove="${esc(x.id)}">حذف</button></div></div>`).join('')+'</div>':'<div class="empty">لا توجد فواتير مطابقة.</div>';
+  container.innerHTML=filtered.length?'<div class="receipt-list">'+filtered.map(x=>`<div class="receipt-row"><div><b>${esc(x.tx.note||x.tx.category)}</b><small>${esc(x.name)}</small><small>${dateText(x.tx.date)} · ${esc(money(x.tx.amount))}</small><small class="${x.warranty&&new Date(x.warranty)<new Date()?'receipt-expired':'receipt-warranty'}">${esc(warrantyText(x.warranty))}</small></div><div class="receipt-actions"><button class="btn secondary" data-file-view="${esc(x.id)}">عرض</button><button class="btn outline" data-file-warranty="${esc(x.id)}">تعديل الضمان</button><button class="btn danger" data-file-remove="${esc(x.id)}">حذف</button></div></div>`).join('')+'</div>':(search?'<div class="empty">لا توجد فواتير مطابقة لبحثك.</div>':'<div class="empty guided-empty"><p>لا فواتير مرفقة بعد. افتح أي مصروف من المعاملات وأرفق فاتورته أو ضمانه.</p><button type="button" class="btn secondary" data-go="transactions">الذهاب إلى المعاملات</button></div>');
  }catch(e){container.textContent='تعذر قراءة المرفقات. '+e.message}
 }
 async function viewFile(id){const x=(await allFiles()).find(r=>r.id===id);if(!x)return;clearUrls();const url=URL.createObjectURL(x.blob);activeUrls.push(url);const tab=window.open(url,'_blank','noopener,noreferrer');if(!tab){const a=document.createElement('a');a.href=url;a.download=x.name;a.click()}}
@@ -2217,7 +2343,7 @@ byId('downloadLegacyV15')?.addEventListener('click',()=>{
 // Capture original backup actions and replace them with attachment-complete backups.
 byId('downloadBackup')?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();exportAll(false)},true);
 byId('shareBackup')?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();exportAll(true)},true);
-byId('restoreFile')?.addEventListener('change',e=>{e.stopImmediatePropagation();const file=e.target.files?.[0];if(file)importAll(file).finally(()=>{e.target.value=''})},true);
+byId('restoreFile')?.addEventListener('change',e=>{e.stopImmediatePropagation();const file=e.target.files?.[0];const nameBox=byId('restoreFileName');if(nameBox)nameBox.textContent=file?file.name:'لم يُختر ملف بعد';if(file)importAll(file).finally(()=>{e.target.value='';if(nameBox)nameBox.textContent='لم يُختر ملف بعد'})},true);
 byId('receiptSearch')?.addEventListener('input',()=>showArchive());
 document.addEventListener('click',e=>{
  const open=e.target.closest('[data-receipt-open]');if(open){e.stopPropagation();receiptDialog(open.dataset.receiptOpen);return}
@@ -2763,9 +2889,9 @@ function entryKeyLogicV13(current,key){
   const symbols={'+':'+','-':'−','*':'×','/':'÷'};
   expression.textContent=calc.error||(calc.operator?String(calc.stored)+' '+symbols[calc.operator]+(calc.next?'': ' '+displayNumber()):'');
   categoryText.textContent=category||('اختر تصنيف '+(type==='expense'?'المصروف':'الدخل'));
-  if(category&&typeof categoryIconSvg==='function'){
+  if(typeof categoryIconSvg==='function'){
     const icon=picker.querySelector('.entry-v13-field-icon');
-    icon.innerHTML=categoryIconSvg(category.split(' / ').pop()||category);
+    icon.innerHTML=categoryIconSvg(category?category.split(' / ').pop():(type==='income'?'الراتب':'تصنيف'));
   }
   const isExpense=type==='expense';
   document.getElementById('entryTitleV13').textContent=isExpense?'إضافة مصروف':'إضافة دخل';
@@ -2828,6 +2954,7 @@ function entryKeyLogicV13(current,key){
    if(month!==day.slice(0,7)){month=day.slice(0,7);document.getElementById('month').value=month}
    persist();
    close();
+   if(typeof showSavedToast==='function')showSavedToast(transaction);
   }catch(err){
    data.transactions=data.transactions.filter(t=>t.id!==transaction.id);
    month=previousMonth;document.getElementById('month').value=previousMonth;
@@ -2862,7 +2989,6 @@ function entryKeyLogicV13(current,key){
   calc=entryKeyLogicV13(calc,key.dataset.key);show();
  });
  amountCard.addEventListener('click',save);
- document.getElementById('entryCardSave').addEventListener('click',save);
  noteField.addEventListener('focus',()=>{dialog.classList.add('note-focused');setTimeout(()=>noteField.scrollIntoView({block:'center',behavior:'smooth'}),80)});
  noteField.addEventListener('blur',()=>dialog.classList.remove('note-focused'));
  dialog.addEventListener('close',()=>{document.body.classList.remove('entry-v13-open');dialog.classList.remove('note-focused')});
